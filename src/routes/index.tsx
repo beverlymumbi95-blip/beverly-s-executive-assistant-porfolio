@@ -223,7 +223,7 @@ function Portfolio() {
 
         <section id="skills" className="tools-section section-pad">
           <SectionIntro number="06" label="Tools I work with" title="The right tool, used with purpose." />
-          <div className="tools-grid">{toolGroups.map((group) => <article className="tool-group reveal" key={group.title}><div><h3>{group.title}</h3><span>{group.label}</span></div><ul>{group.tools.map((tool) => <li key={tool}><Check />{tool}</li>)}</ul></article>)}</div>
+          <div className="tools-grid">{toolGroups.map((group) => <article className="tool-group reveal" key={group.title}><div><h3>{group.title}</h3><span>{group.label}</span></div><ul>{group.tools.map(([skill, evidence]) => <li key={skill}><Check /><span>{skill}<small> → {evidence}</small></span></li>)}</ul></article>)}</div>
         </section>
 
         <section className="why-section section-pad">
