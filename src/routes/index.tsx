@@ -24,10 +24,10 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
-import pearlskyDashboard from "@/assets/pearlsky-dashboard.png.asset.json";
-import pearlskyReadme from "@/assets/pearlsky-readme.png.asset.json";
-import pearlskyMonthly from "@/assets/pearlsky-monthly-summary.png.asset.json";
-import pearlskyComparison from "@/assets/pearlsky-content-comparison.png.asset.json";
+import pearlskyDashboard from "@/assets/pearlsky-dashboard-crop.png.asset.json";
+import pearlskyReadme from "@/assets/pearlsky-readme-crop.png.asset.json";
+import pearlskyMonthly from "@/assets/pearlsky-monthly-summary-crop.png.asset.json";
+import pearlskyComparison from "@/assets/pearlsky-content-comparison-crop.png.asset.json";
 
 const description =
   "Beverly Mumbi Njoroge is a Nairobi-based Marketing, Executive Support and Operations professional combining communication, organization, digital tools and AI-enabled workflows.";
