@@ -1,10 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowDown,
   ArrowRight,
   CalendarDays,
   Check,
+  ChevronLeft,
   ChevronRight,
   ExternalLink,
   Mail,
@@ -22,6 +23,11 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+
+import pearlskyDashboard from "@/assets/pearlsky-dashboard.png.asset.json";
+import pearlskyReadme from "@/assets/pearlsky-readme.png.asset.json";
+import pearlskyMonthly from "@/assets/pearlsky-monthly-summary.png.asset.json";
+import pearlskyComparison from "@/assets/pearlsky-content-comparison.png.asset.json";
 
 const description =
   "Beverly Mumbi Njoroge is a Nairobi-based Marketing, Executive Support and Operations professional combining communication, organization, digital tools and AI-enabled workflows.";
@@ -75,6 +81,7 @@ type Project = {
   process: string[];
   deliverables: string[];
   demonstrates: string;
+  evidence?: { src: string; caption: string }[];
 };
 
 const projects: Project[] = [
@@ -106,6 +113,46 @@ function Placeholder({ label, portrait = false }: { label: string; portrait?: bo
         <small>Image to be added</small>
       </div>
     </div>
+  );
+}
+
+function EvidenceSlider({ evidence }: { evidence: { src: string; caption: string }[] }) {
+  const [index, setIndex] = useState(0);
+  const touchX = useRef<number | null>(null);
+  const go = (delta: number) => setIndex((value) => (value + delta + evidence.length) % evidence.length);
+  return (
+    <figure
+      className="evidence-slider"
+      tabIndex={0}
+      aria-label={`Evidence image ${index + 1} of ${evidence.length}: ${evidence[index].caption}`}
+      onKeyDown={(event) => { if (event.key === "ArrowLeft") go(-1); if (event.key === "ArrowRight") go(1); }}
+      onTouchStart={(event) => { touchX.current = event.touches[0].clientX; }}
+      onTouchEnd={(event) => {
+        if (touchX.current === null) return;
+        const delta = event.changedTouches[0].clientX - touchX.current;
+        if (Math.abs(delta) > 40) go(delta < 0 ? 1 : -1);
+        touchX.current = null;
+      }}
+    >
+      <div className="evidence-frame">
+        <img src={evidence[index].src} alt={`${evidence[index].caption} — demonstration data`} />
+        {evidence.length > 1 && (
+          <>
+            <button type="button" className="evidence-arrow evidence-prev" onClick={() => go(-1)} aria-label="Previous image"><ChevronLeft /></button>
+            <button type="button" className="evidence-arrow evidence-next" onClick={() => go(1)} aria-label="Next image"><ChevronRight /></button>
+          </>
+        )}
+      </div>
+      <figcaption className="evidence-bar">
+        <span className="evidence-count">{String(index + 1).padStart(2, "0")} / {String(evidence.length).padStart(2, "0")}</span>
+        <div className="evidence-dots">
+          {evidence.map((item, dot) => (
+            <button key={item.caption} type="button" className={dot === index ? "is-active" : ""} onClick={() => setIndex(dot)} aria-label={`Show ${item.caption}`} aria-current={dot === index} />
+          ))}
+        </div>
+        <span className="evidence-caption">{evidence[index].caption} — demonstration data</span>
+      </figcaption>
+    </figure>
   );
 }
 
@@ -206,7 +253,7 @@ function Portfolio() {
           <SectionIntro number="04" label="Selected work" title="Evidence of how I think, organize and execute." copy="A collection of professional, personal and demonstration projects." />
           <div className="filters reveal" aria-label="Filter projects">{["ALL", "MARKETING", "EXECUTIVE SUPPORT", "OPERATIONS", "AI & DIGITAL"].map((item) => <Button key={item} variant={filter === item ? "default" : "ghost"} size="sm" onClick={() => setFilter(item)} aria-pressed={filter === item}>{item}</Button>)}</div>
           <div className="project-grid">{visibleProjects.map((project) => <article className="project-card reveal" key={project.number}>
-            <Placeholder label={project.name} />
+            {project.evidence ? <div className="placeholder placeholder-project project-thumb"><img src={project.evidence[0].src} alt={`${project.name} — dashboard evidence, demonstration data`} /></div> : <Placeholder label={project.name} />}
             <div className="project-body"><div className="project-meta"><span>{project.number} / 06</span><span>{project.type}</span></div><p className="project-category">{project.category}</p><h3>{project.name}</h3><h4>{project.subtitle}</h4><p>{project.description}</p><div className="skill-list">{project.skills.map((skill) => <span key={skill}>{skill}</span>)}</div><Button variant="outline" onClick={() => setSelected(project)}>View case study <ExternalLink /></Button></div>
           </article>)}</div>
         </section>
@@ -258,7 +305,7 @@ function Portfolio() {
       <Dialog open={Boolean(selected)} onOpenChange={(open) => !open && setSelected(null)}>
         {selected && <DialogContent className="case-dialog">
           <DialogHeader><div className="case-labels"><span>{selected.type}</span><span>{selected.category}</span></div><DialogTitle>{selected.name}</DialogTitle><DialogDescription>{selected.subtitle}</DialogDescription></DialogHeader>
-          <div className="case-visual"><Placeholder label={selected.name} /></div>
+          <div className="case-visual">{selected.evidence ? <EvidenceSlider evidence={selected.evidence} /> : <Placeholder label={selected.name} />}</div>
           <div className="case-content"><section><h3>Overview</h3><p>{selected.description}</p></section><div className="case-columns"><section><h3>The objective</h3><p>{selected.objective}</p></section><section><h3>My approach</h3><p>{selected.approach}</p></section></div><section><h3>Process</h3><ol>{selected.process.map((step, index) => <li key={step}><span>0{index + 1}</span>{step}</li>)}</ol></section><div className="case-columns"><section><h3>Deliverables</h3><ul>{selected.deliverables.map((item) => <li key={item}><Check />{item}</li>)}</ul></section><section><h3>Tools</h3><div className="tags">{selected.skills.map((tool) => <span key={tool}>{tool}</span>)}</div></section></div><section className="case-demonstrates"><h3>What this project demonstrates</h3><p>{selected.demonstrates}</p></section></div>
         </DialogContent>}
       </Dialog>
