@@ -1,10 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowDown,
   ArrowRight,
   CalendarDays,
   Check,
+  ChevronLeft,
   ChevronRight,
   ExternalLink,
   Mail,
@@ -22,6 +23,11 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+
+import pearlskyDashboard from "@/assets/pearlsky-dashboard-crop.png.asset.json";
+import pearlskyReadme from "@/assets/pearlsky-readme-crop.png.asset.json";
+import pearlskyMonthly from "@/assets/pearlsky-monthly-summary-crop.png.asset.json";
+import pearlskyComparison from "@/assets/pearlsky-content-comparison-crop.png.asset.json";
 
 const description =
   "Beverly Mumbi Njoroge is a Nairobi-based Marketing, Executive Support and Operations professional combining communication, organization, digital tools and AI-enabled workflows.";
@@ -75,11 +81,17 @@ type Project = {
   process: string[];
   deliverables: string[];
   demonstrates: string;
+  evidence?: { src: string; caption: string }[];
 };
 
 const projects: Project[] = [
   { number: "01", name: "PearlSky Uganda", category: "Marketing", filter: ["MARKETING"], subtitle: "Social Media Strategy", description: "Developed a practical social media content direction for a travel and aviation brand using destination storytelling, travel tips, educational content and existing visual assets.", type: "Professional Project", context: "A travel and aviation brand needed a practical way to communicate consistently using the assets already available.", objective: "Create a clear, repeatable social media direction built around useful travel content.", challenge: "Turn varied existing visuals into a coherent content system without relying on unverified campaign claims.", approach: "Organized content around audience needs, destination storytelling and a sustainable publishing rhythm.", process: ["Audit available assets", "Define audience themes", "Build content pillars", "Plan post formats", "Structure the calendar"], deliverables: ["Content direction", "Content pillars", "Post concepts", "Publishing framework"], skills: ["Social Media Strategy", "Content Strategy", "Travel Marketing", "Canva", "Research"], demonstrates: "Audience awareness, practical planning and the ability to build a coherent brand communication system. Project evidence will be added when available." },
-  { number: "02", name: "Marketing Performance Dashboard", category: "Marketing", filter: ["MARKETING"], subtitle: "Analytics & Reporting", description: "Designed a Google Sheets dashboard concept for understanding marketing activity through clearly labelled demonstration data.", type: "Demonstration Project", context: "Marketing information is often spread across channels and difficult to compare month to month.", objective: "Create one readable view of reach, engagement, CTR, leads, conversions and content performance.", challenge: "Make performance information useful without presenting fictional data as real business results.", approach: "Structured demonstration data around the questions a marketing manager would need to answer quickly.", process: ["Define reporting questions", "Structure demonstration data", "Create KPI views", "Compare monthly activity", "Review readability"], deliverables: ["Reach and engagement view", "CTR and lead view", "Conversion view", "Content comparison", "Monthly summary"], skills: ["Google Sheets", "Analytics", "Reporting", "Data Organization"], demonstrates: "Marketing measurement, data organization and concise reporting using demonstration data only." },
+  { number: "02", name: "Marketing Performance Dashboard", category: "Marketing", filter: ["MARKETING"], subtitle: "Analytics & Reporting", description: "Designed a Google Sheets dashboard concept for understanding marketing activity through clearly labelled demonstration data.", type: "Demonstration Project", context: "Marketing information is often spread across channels and difficult to compare month to month.", objective: "Create one readable view of reach, engagement, CTR, leads, conversions and content performance.", challenge: "Make performance information useful without presenting fictional data as real business results.", approach: "Structured demonstration data around the questions a marketing manager would need to answer quickly.", process: ["Define reporting questions", "Structure demonstration data", "Create KPI views", "Compare monthly activity", "Review readability"], deliverables: ["Reach and engagement view", "CTR and lead view", "Conversion view", "Content comparison", "Monthly summary"], skills: ["Google Sheets", "Analytics", "Reporting", "Data Organization"], demonstrates: "Marketing measurement, data organization and concise reporting using demonstration data only.", evidence: [
+    { src: pearlskyDashboard.url, caption: "Dashboard view" },
+    { src: pearlskyReadme.url, caption: "Read me & metric definitions" },
+    { src: pearlskyMonthly.url, caption: "Monthly summary" },
+    { src: pearlskyComparison.url, caption: "Content comparison" },
+  ] },
   { number: "03", name: "Executive Operations Dashboard", category: "Operations", filter: ["OPERATIONS"], subtitle: "Operations & Reporting", description: "Designed a dashboard concept bringing executive priorities, tasks, deadlines, meetings, follow-ups and weekly reporting into one view.", type: "Demonstration Project", context: "Executive work involves changing priorities and information moving across meetings, tasks and stakeholders.", objective: "Create a dependable operating view for priorities, status, KPIs and follow-ups.", challenge: "Surface what matters without overcrowding the dashboard or hiding ownership and deadlines.", approach: "Grouped information by urgency, status and decision value, then designed a concise weekly review structure.", process: ["Map executive information", "Set priority logic", "Build status views", "Add KPIs and meetings", "Create weekly report"], deliverables: ["Priority dashboard", "Task and deadline tracker", "Meeting register", "KPI view", "Weekly report"], skills: ["Google Sheets", "Dashboards", "Reporting", "Executive Operations"], demonstrates: "Prioritization, information design, operational visibility and disciplined follow-through." },
   { number: "04", name: "Executive Calendar Management System", category: "Executive Support", filter: ["EXECUTIVE SUPPORT"], subtitle: "Executive Calendar Management", description: "Created a structured calendar system balancing meeting priorities, focus time, recurring commitments, travel and necessary buffers.", type: "Demonstration Project", context: "An executive calendar needs to reflect priorities, not simply accommodate every request.", objective: "Build a calendar structure that protects strategic focus while keeping coordination practical.", challenge: "Balance meetings, travel, preparation, recurring commitments and changing priorities.", approach: "Applied scheduling principles to protect focus, create buffers and make prioritization decisions visible.", process: ["Map priorities", "Classify meetings", "Block focus time", "Add travel and buffers", "Review the weekly rhythm"], deliverables: ["Calendar structure", "Priority rules", "Buffer framework", "Recurring meeting guide"], skills: ["Google Calendar", "Scheduling", "Time Management", "Executive Support"], demonstrates: "Judgement, anticipation and the reasoning required to manage executive time well." },
   { number: "05", name: "Executive Travel Brief", category: "Executive Support", filter: ["EXECUTIVE SUPPORT"], subtitle: "Executive Travel & Logistics", description: "Structured a fictional multi-city trip into a concise travel brief with logistics, meetings and contingency information.", type: "Demonstration Project", context: "Multi-city executive travel requires critical details to remain accessible before and during a trip.", objective: "Create a one-page executive summary supported by complete travel information.", challenge: "Coordinate flights, hotels, transport, meetings and time zones while planning for disruption.", approach: "Prioritized decision-critical information, then organized supporting details around each stage of the journey.", process: ["Map the itinerary", "Confirm time zones", "Sequence meetings", "Build checklists", "Add contingencies"], deliverables: ["Flights and hotel plan", "Ground transport schedule", "Meeting itinerary", "Travel checklist", "Emergency information", "Executive summary"], skills: ["Travel Planning", "Logistics", "Research", "Documentation"], demonstrates: "Forward planning, detail management, clear documentation and contingency thinking." },
@@ -106,6 +118,47 @@ function Placeholder({ label, portrait = false }: { label: string; portrait?: bo
         <small>Image to be added</small>
       </div>
     </div>
+  );
+}
+
+function EvidenceSlider({ evidence }: { evidence: { src: string; caption: string }[] }) {
+  const [index, setIndex] = useState(0);
+  const touchX = useRef<number | null>(null);
+  const go = (delta: number) => setIndex((value) => (value + delta + evidence.length) % evidence.length);
+  const current = evidence[index]!;
+  return (
+    <figure
+      className="evidence-slider"
+      tabIndex={0}
+      aria-label={`Evidence image ${index + 1} of ${evidence.length}: ${current.caption}`}
+      onKeyDown={(event) => { if (event.key === "ArrowLeft") go(-1); if (event.key === "ArrowRight") go(1); }}
+      onTouchStart={(event) => { touchX.current = event.touches[0].clientX; }}
+      onTouchEnd={(event) => {
+        if (touchX.current === null) return;
+        const delta = event.changedTouches[0].clientX - touchX.current;
+        if (Math.abs(delta) > 40) go(delta < 0 ? 1 : -1);
+        touchX.current = null;
+      }}
+    >
+      <div className="evidence-frame">
+        <img src={current.src} alt={`${current.caption} — demonstration data`} />
+        {evidence.length > 1 && (
+          <>
+            <button type="button" className="evidence-arrow evidence-prev" onClick={() => go(-1)} aria-label="Previous image"><ChevronLeft /></button>
+            <button type="button" className="evidence-arrow evidence-next" onClick={() => go(1)} aria-label="Next image"><ChevronRight /></button>
+          </>
+        )}
+      </div>
+      <figcaption className="evidence-bar">
+        <span className="evidence-count">{String(index + 1).padStart(2, "0")} / {String(evidence.length).padStart(2, "0")}</span>
+        <div className="evidence-dots">
+          {evidence.map((item, dot) => (
+            <button key={item.caption} type="button" className={dot === index ? "is-active" : ""} onClick={() => setIndex(dot)} aria-label={`Show ${item.caption}`} aria-current={dot === index} />
+          ))}
+        </div>
+        <span className="evidence-caption">{current.caption} — demonstration data</span>
+      </figcaption>
+    </figure>
   );
 }
 
@@ -206,7 +259,7 @@ function Portfolio() {
           <SectionIntro number="04" label="Selected work" title="Evidence of how I think, organize and execute." copy="A collection of professional, personal and demonstration projects." />
           <div className="filters reveal" aria-label="Filter projects">{["ALL", "MARKETING", "EXECUTIVE SUPPORT", "OPERATIONS", "AI & DIGITAL"].map((item) => <Button key={item} variant={filter === item ? "default" : "ghost"} size="sm" onClick={() => setFilter(item)} aria-pressed={filter === item}>{item}</Button>)}</div>
           <div className="project-grid">{visibleProjects.map((project) => <article className="project-card reveal" key={project.number}>
-            <Placeholder label={project.name} />
+            {project.evidence ? <div className="placeholder placeholder-project project-thumb"><img src={project.evidence[0]!.src} alt={`${project.name} — dashboard evidence, demonstration data`} /></div> : <Placeholder label={project.name} />}
             <div className="project-body"><div className="project-meta"><span>{project.number} / 06</span><span>{project.type}</span></div><p className="project-category">{project.category}</p><h3>{project.name}</h3><h4>{project.subtitle}</h4><p>{project.description}</p><div className="skill-list">{project.skills.map((skill) => <span key={skill}>{skill}</span>)}</div><Button variant="outline" onClick={() => setSelected(project)}>View case study <ExternalLink /></Button></div>
           </article>)}</div>
         </section>
@@ -258,7 +311,7 @@ function Portfolio() {
       <Dialog open={Boolean(selected)} onOpenChange={(open) => !open && setSelected(null)}>
         {selected && <DialogContent className="case-dialog">
           <DialogHeader><div className="case-labels"><span>{selected.type}</span><span>{selected.category}</span></div><DialogTitle>{selected.name}</DialogTitle><DialogDescription>{selected.subtitle}</DialogDescription></DialogHeader>
-          <div className="case-visual"><Placeholder label={selected.name} /></div>
+          <div className="case-visual">{selected.evidence ? <EvidenceSlider evidence={selected.evidence} /> : <Placeholder label={selected.name} />}</div>
           <div className="case-content"><section><h3>Overview</h3><p>{selected.description}</p></section><div className="case-columns"><section><h3>The objective</h3><p>{selected.objective}</p></section><section><h3>My approach</h3><p>{selected.approach}</p></section></div><section><h3>Process</h3><ol>{selected.process.map((step, index) => <li key={step}><span>0{index + 1}</span>{step}</li>)}</ol></section><div className="case-columns"><section><h3>Deliverables</h3><ul>{selected.deliverables.map((item) => <li key={item}><Check />{item}</li>)}</ul></section><section><h3>Tools</h3><div className="tags">{selected.skills.map((tool) => <span key={tool}>{tool}</span>)}</div></section></div><section className="case-demonstrates"><h3>What this project demonstrates</h3><p>{selected.demonstrates}</p></section></div>
         </DialogContent>}
       </Dialog>
