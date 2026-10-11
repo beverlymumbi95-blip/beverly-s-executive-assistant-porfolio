@@ -125,11 +125,12 @@ function EvidenceSlider({ evidence }: { evidence: { src: string; caption: string
   const [index, setIndex] = useState(0);
   const touchX = useRef<number | null>(null);
   const go = (delta: number) => setIndex((value) => (value + delta + evidence.length) % evidence.length);
+  const current = evidence[index]!;
   return (
     <figure
       className="evidence-slider"
       tabIndex={0}
-      aria-label={`Evidence image ${index + 1} of ${evidence.length}: ${evidence[index].caption}`}
+      aria-label={`Evidence image ${index + 1} of ${evidence.length}: ${current.caption}`}
       onKeyDown={(event) => { if (event.key === "ArrowLeft") go(-1); if (event.key === "ArrowRight") go(1); }}
       onTouchStart={(event) => { touchX.current = event.touches[0].clientX; }}
       onTouchEnd={(event) => {
@@ -140,7 +141,7 @@ function EvidenceSlider({ evidence }: { evidence: { src: string; caption: string
       }}
     >
       <div className="evidence-frame">
-        <img src={evidence[index].src} alt={`${evidence[index].caption} — demonstration data`} />
+        <img src={current.src} alt={`${current.caption} — demonstration data`} />
         {evidence.length > 1 && (
           <>
             <button type="button" className="evidence-arrow evidence-prev" onClick={() => go(-1)} aria-label="Previous image"><ChevronLeft /></button>
@@ -155,7 +156,7 @@ function EvidenceSlider({ evidence }: { evidence: { src: string; caption: string
             <button key={item.caption} type="button" className={dot === index ? "is-active" : ""} onClick={() => setIndex(dot)} aria-label={`Show ${item.caption}`} aria-current={dot === index} />
           ))}
         </div>
-        <span className="evidence-caption">{evidence[index].caption} — demonstration data</span>
+        <span className="evidence-caption">{current.caption} — demonstration data</span>
       </figcaption>
     </figure>
   );
