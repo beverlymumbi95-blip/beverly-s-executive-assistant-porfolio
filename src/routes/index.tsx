@@ -151,10 +151,11 @@ function EvidenceSlider({ evidence }: { evidence: { src: string; caption: string
       tabIndex={0}
       aria-label={`Evidence image ${index + 1} of ${evidence.length}: ${current.caption}`}
       onKeyDown={(event) => { if (event.key === "ArrowLeft") go(-1); if (event.key === "ArrowRight") go(1); }}
-      onTouchStart={(event) => { touchX.current = event.touches[0].clientX; }}
+      onTouchStart={(event) => { touchX.current = event.touches[0]?.clientX ?? null; }}
       onTouchEnd={(event) => {
-        if (touchX.current === null) return;
-        const delta = event.changedTouches[0].clientX - touchX.current;
+        const endX = event.changedTouches[0]?.clientX;
+        if (touchX.current === null || endX === undefined) return;
+        const delta = endX - touchX.current;
         if (Math.abs(delta) > 40) go(delta < 0 ? 1 : -1);
         touchX.current = null;
       }}
