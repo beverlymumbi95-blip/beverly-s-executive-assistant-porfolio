@@ -278,7 +278,7 @@ function Portfolio() {
           <SectionIntro number="04" label="Selected work" title="Evidence of how I think, organize and execute." copy="A collection of professional, personal and demonstration projects." />
           <div className="filters reveal" aria-label="Filter projects">{["ALL", "MARKETING", "EXECUTIVE SUPPORT", "OPERATIONS", "AI & DIGITAL"].map((item) => <Button key={item} variant={filter === item ? "default" : "ghost"} size="sm" onClick={() => setFilter(item)} aria-pressed={filter === item}>{item}</Button>)}</div>
           <div className="project-grid">{visibleProjects.map((project) => <article className="project-card reveal" key={project.number}>
-            {project.evidence ? <div className="placeholder placeholder-project project-thumb"><img src={project.evidence[0]!.src} alt={`${project.name} — dashboard evidence, demonstration data`} /></div> : <Placeholder label={project.name} />}
+            {project.evidence ? <div className="placeholder placeholder-project project-thumb"><img src={(project.evidence.find((e) => e.caption.startsWith("Dashboard")) ?? project.evidence[0]!).src} alt={`${project.name} — dashboard evidence, demonstration data`} /></div> : <Placeholder label={project.name} />}
             <div className="project-body"><div className="project-meta"><span>{project.number} / 06</span><span>{project.type}</span></div><p className="project-category">{project.category}</p><h3>{project.name}</h3><h4>{project.subtitle}</h4><p>{project.description}</p><div className="skill-list">{project.skills.map((skill) => <span key={skill}>{skill}</span>)}</div><Button variant="outline" onClick={() => setSelected(project)}>View case study <ExternalLink /></Button></div>
           </article>)}</div>
         </section>
