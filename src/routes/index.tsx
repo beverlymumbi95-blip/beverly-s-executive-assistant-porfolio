@@ -24,10 +24,19 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
-import pearlskyDashboard from "@/assets/pearlsky-dashboard-crop.png.asset.json";
+import pearlskyDashboard from "@/assets/pearlsky-dashboard-tight.png.asset.json";
 import pearlskyReadme from "@/assets/pearlsky-readme-crop.png.asset.json";
 import pearlskyMonthly from "@/assets/pearlsky-monthly-summary-crop.png.asset.json";
 import pearlskyComparison from "@/assets/pearlsky-content-comparison-crop.png.asset.json";
+import execReadme from "@/assets/exec-readme.png.asset.json";
+import execDash1 from "@/assets/exec-dashboard-1.png.asset.json";
+import execDash2 from "@/assets/exec-dashboard-2.png.asset.json";
+import execTasks from "@/assets/exec-tasks.png.asset.json";
+import execMeetings from "@/assets/exec-meetings.png.asset.json";
+import execKpi from "@/assets/exec-kpi.png.asset.json";
+import execWeekly1 from "@/assets/exec-weekly-1.png.asset.json";
+import execWeekly2 from "@/assets/exec-weekly-2.png.asset.json";
+import execPriority from "@/assets/exec-priority.png.asset.json";
 
 const description =
   "Beverly Mumbi Njoroge is a Nairobi-based Marketing, Executive Support and Operations professional combining communication, organization, digital tools and AI-enabled workflows.";
@@ -92,7 +101,17 @@ const projects: Project[] = [
     { src: pearlskyMonthly.url, caption: "Monthly summary" },
     { src: pearlskyComparison.url, caption: "Content comparison" },
   ] },
-  { number: "03", name: "Executive Operations Dashboard", category: "Operations", filter: ["OPERATIONS"], subtitle: "Operations & Reporting", description: "Designed a dashboard concept bringing executive priorities, tasks, deadlines, meetings, follow-ups and weekly reporting into one view.", type: "Demonstration Project", context: "Executive work involves changing priorities and information moving across meetings, tasks and stakeholders.", objective: "Create a dependable operating view for priorities, status, KPIs and follow-ups.", challenge: "Surface what matters without overcrowding the dashboard or hiding ownership and deadlines.", approach: "Grouped information by urgency, status and decision value, then designed a concise weekly review structure.", process: ["Map executive information", "Set priority logic", "Build status views", "Add KPIs and meetings", "Create weekly report"], deliverables: ["Priority dashboard", "Task and deadline tracker", "Meeting register", "KPI view", "Weekly report"], skills: ["Google Sheets", "Dashboards", "Reporting", "Executive Operations"], demonstrates: "Prioritization, information design, operational visibility and disciplined follow-through." },
+  { number: "03", name: "Executive Operations Dashboard", category: "Operations", filter: ["OPERATIONS"], subtitle: "Operations & Reporting", description: "Designed a dashboard concept bringing executive priorities, tasks, deadlines, meetings, follow-ups and weekly reporting into one view.", type: "Demonstration Project", context: "Executive work involves changing priorities and information moving across meetings, tasks and stakeholders.", objective: "Create a dependable operating view for priorities, status, KPIs and follow-ups.", challenge: "Surface what matters without overcrowding the dashboard or hiding ownership and deadlines.", approach: "Grouped information by urgency, status and decision value, then designed a concise weekly review structure.", process: ["Map executive information", "Set priority logic", "Build status views", "Add KPIs and meetings", "Create weekly report"], deliverables: ["Priority dashboard", "Task and deadline tracker", "Meeting register", "KPI view", "Weekly report"], skills: ["Google Sheets", "Dashboards", "Reporting", "Executive Operations"], demonstrates: "Prioritization, information design, operational visibility and disciplined follow-through.", evidence: [
+    { src: execReadme.url, caption: "Read me" },
+    { src: execDash1.url, caption: "Dashboard (1 of 2)" },
+    { src: execDash2.url, caption: "Dashboard (2 of 2)" },
+    { src: execTasks.url, caption: "Tasks" },
+    { src: execMeetings.url, caption: "Meetings" },
+    { src: execKpi.url, caption: "KPI view" },
+    { src: execWeekly1.url, caption: "Weekly report (1 of 2)" },
+    { src: execWeekly2.url, caption: "Weekly report (2 of 2)" },
+    { src: execPriority.url, caption: "Priority logic" },
+  ] },
   { number: "04", name: "Executive Calendar Management System", category: "Executive Support", filter: ["EXECUTIVE SUPPORT"], subtitle: "Executive Calendar Management", description: "Created a structured calendar system balancing meeting priorities, focus time, recurring commitments, travel and necessary buffers.", type: "Demonstration Project", context: "An executive calendar needs to reflect priorities, not simply accommodate every request.", objective: "Build a calendar structure that protects strategic focus while keeping coordination practical.", challenge: "Balance meetings, travel, preparation, recurring commitments and changing priorities.", approach: "Applied scheduling principles to protect focus, create buffers and make prioritization decisions visible.", process: ["Map priorities", "Classify meetings", "Block focus time", "Add travel and buffers", "Review the weekly rhythm"], deliverables: ["Calendar structure", "Priority rules", "Buffer framework", "Recurring meeting guide"], skills: ["Google Calendar", "Scheduling", "Time Management", "Executive Support"], demonstrates: "Judgement, anticipation and the reasoning required to manage executive time well." },
   { number: "05", name: "Executive Travel Brief", category: "Executive Support", filter: ["EXECUTIVE SUPPORT"], subtitle: "Executive Travel & Logistics", description: "Structured a fictional multi-city trip into a concise travel brief with logistics, meetings and contingency information.", type: "Demonstration Project", context: "Multi-city executive travel requires critical details to remain accessible before and during a trip.", objective: "Create a one-page executive summary supported by complete travel information.", challenge: "Coordinate flights, hotels, transport, meetings and time zones while planning for disruption.", approach: "Prioritized decision-critical information, then organized supporting details around each stage of the journey.", process: ["Map the itinerary", "Confirm time zones", "Sequence meetings", "Build checklists", "Add contingencies"], deliverables: ["Flights and hotel plan", "Ground transport schedule", "Meeting itinerary", "Travel checklist", "Emergency information", "Executive summary"], skills: ["Travel Planning", "Logistics", "Research", "Documentation"], demonstrates: "Forward planning, detail management, clear documentation and contingency thinking." },
   { number: "06", name: "Customer CRM & Follow-Up System", category: "Operations", filter: ["OPERATIONS"], subtitle: "CRM & Customer Management", description: "Designed a fictional CRM workflow from lead and enquiry through follow-up, conversion, customer care and retention.", type: "Demonstration Project", context: "Customer opportunities can be lost when ownership, status and the next action are unclear.", objective: "Create a visible customer journey with dependable follow-up at every stage.", challenge: "Keep the workflow simple while capturing the information needed for service and reporting.", approach: "Defined clear pipeline stages and connected every record to an owner, priority and next action.", process: ["Map journey stages", "Define CRM fields", "Set follow-up rules", "Build dashboard views", "Add retention status"], deliverables: ["Lead pipeline", "Enquiry tracker", "Follow-up view", "Customer dashboard", "Retention stage"], skills: ["CRM", "Customer Management", "Data Organization", "Reporting"], demonstrates: "Customer focus, process clarity, ownership and consistent follow-through using fictional data." },
