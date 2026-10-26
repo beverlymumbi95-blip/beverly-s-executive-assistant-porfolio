@@ -1,8 +1,10 @@
 # Roadmap
 
-- [ ] Reorganize capabilities into Marketing, Executive Support, Operations, and AI & Digital.
-- [ ] Replace selected work with the nine specified evidence-led projects and visual hierarchy.
-- [ ] Expand every case study to the ten-part evidence format without invented outcomes.
-- [ ] Connect skills visibly to relevant projects.
-- [ ] Add clear CV viewing/downloading placeholder and preserve honest contact placeholders.
-- [ ] Verify desktop and 390px mobile layouts and interactions.
+- [x] Reposition the site around Executive Assistant | Executive Operations | Marketing Coordination (hero, statement, about, SEO, footer).
+- [x] Replace capability cards with the four service cards from the brief.
+- [x] Restructure My Work: Professional Work (Maalim, Samchi, PearlSky, Tribute, Sanctuary, Keju) + Executive Support in Practice (Command Centre, Meeting Brief, Travel Planner, both dashboards with sliders).
+- [x] Reorder experience timeline (PearlSky first, YouSwim removed) and regroup tools.
+- [x] Hide the Tandaza entry until its details are confirmed.
+- [ ] Add Tribute social media creatives and Maalim Group details once the user confirms/uploads them.
+- [ ] Add real CV file, email and LinkedIn when provided (contact stays placeholder until then).
+- [x] Verify desktop and 390px mobile layouts, filters, dialogs and sliders.
