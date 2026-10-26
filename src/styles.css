@@ -86,6 +86,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--ring); outline-
 .hero h1 { max-width: 720px; font-size: clamp(46px, 5vw, 74px); }
 .hero h1 em, .statement-grid em, .why-section em, .contact-inner em { color: var(--primary); font-weight: 400; }
 .hero-lede { max-width: 650px; margin: 34px 0 0; color: var(--ink-soft); font-size: 18px; line-height: 1.8; }
+.hero-lede-small { max-width: 580px; margin-top: 14px; font-size: 15px; line-height: 1.75; opacity: .82; }
 .hero-actions { display: flex; gap: 12px; margin-top: 40px; }
 .hero-actions button, .contact-inner button { min-height: 52px; padding-inline: 24px; text-transform: uppercase; font-size: 11px; font-weight: 800; }
 .hero-visual { position: relative; align-self: stretch; min-height: 580px; display: flex; align-items: center; }
