@@ -7,7 +7,6 @@ import {
   ChevronLeft,
   ChevronRight,
   ExternalLink,
-  Mail,
   MapPin,
   Menu,
   Sparkles,
@@ -38,14 +37,14 @@ import execWeekly2 from "@/assets/exec-weekly-2.png.asset.json";
 import execPriority from "@/assets/exec-priority.png.asset.json";
 
 const description =
-  "Beverly Mumbi Njoroge is a Nairobi-based Executive Assistant combining proactive executive support, structured operations and clear communication, with complementary strengths in marketing coordination and customer experience.";
+  "Beverly Mumbi Njoroge is a Nairobi-based Executive Assistant combining proactive executive support, structured operations and clear communication, with supporting strengths in marketing and AI-assisted workflows.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Beverly Mumbi Njoroge | Executive Assistant & Executive Operations" },
+      { title: "Beverly Mumbi Njoroge | Executive Assistant | Operations & AI Workflows" },
       { name: "description", content: description },
-      { property: "og:title", content: "Beverly Mumbi Njoroge | Executive Assistant & Executive Operations" },
+      { property: "og:title", content: "Beverly Mumbi Njoroge | Executive Assistant | Operations & AI Workflows" },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/" },
@@ -87,21 +86,13 @@ const services = [
       "Action trackers & deadline management",
       "Workflow & process documentation",
       "Cross-functional coordination",
+      "Customer enquiries & follow-up",
+      "CRM & record management",
+      "Stakeholder communication",
     ],
   },
   {
     number: "03",
-    title: "Stakeholder & Customer Experience",
-    items: [
-      "Customer enquiries & follow-up",
-      "Stakeholder communication",
-      "CRM & record management",
-      "Booking & service coordination",
-      "Relationship management & issue resolution",
-    ],
-  },
-  {
-    number: "04",
     title: "Marketing & Digital Support",
     items: [
       "Marketing coordination",
@@ -162,164 +153,12 @@ type Project = {
   hidden?: boolean;
 };
 
-const professionalProjects: Project[] = [
-  {
-    number: "01",
-    name: "Maalim Group",
-    category: "Executive Support",
-    filter: ["EXECUTIVE SUPPORT", "OPERATIONS"],
-    subtitle: "Executive Support & Business Coordination",
-    type: "Professional Project",
-    group: "professional",
-    description: "Executive and business support within a group whose associated businesses include Tribute and Tandaza. Details of this engagement are being confirmed and completed here.",
-    overview: "Support was provided within Maalim Group, a business group whose associated businesses include Tribute and Tandaza. The exact role title, period and scope of responsibilities are being confirmed and will be finalised in this case study.",
-    role: "[Role title to be confirmed]",
-    responsibilities: [
-      "Executive support responsibilities — to be confirmed",
-      "Coordination across the group and its associated businesses — to be confirmed",
-    ],
-    approach: "Approach notes will be added once the engagement details are confirmed. Nothing is claimed here that has not been verified.",
-    deliverables: ["Case study content to be completed once details are confirmed"],
-    outcome: "No outcomes or results are claimed until they can be confirmed. This case study will be completed with accurate, verified content.",
-    outcomeLabel: "Outcomes & value",
-    tools: ["[Tools to be confirmed]"],
-  },
-  {
-    number: "02",
-    name: "Samchi Group",
-    category: "Executive Support",
-    filter: ["EXECUTIVE SUPPORT"],
-    subtitle: "Executive Assistant to the Group CEO",
-    type: "Professional Project",
-    group: "professional",
-    description: "Direct executive support to the Group CEO of a multi-business group — scheduling, correspondence, board documentation and confidential coordination.",
-    overview: "Samchi Group is a multi-business organisation. Supporting the Group CEO meant keeping schedules, information and commitments organised so the right matters reached the right people at the right time, with confidentiality throughout.",
-    role: "Executive Assistant to the Group CEO",
-    responsibilities: [
-      "Executive calendar and scheduling support",
-      "Correspondence and executive communication",
-      "Board-related documentation and executive materials",
-      "Confidential document handling",
-      "Stakeholder coordination",
-      "Administrative and executive support",
-    ],
-    approach: "Kept the CEO's schedule, information and commitments structured and easy to act on — preparing ahead, handling documents discreetly and coordinating with the people around the business.",
-    deliverables: [
-      "Managed executive calendar and scheduling",
-      "Handled correspondence and communication",
-      "Prepared board and executive documentation",
-      "Maintained organised, confidential records",
-    ],
-    outcome: "This entry reflects the responsibilities performed in the role. No performance metrics are claimed.",
-    outcomeLabel: "Outcomes & value",
-    tools: ["Microsoft 365", "Outlook"],
-  },
-  {
-    number: "03",
-    name: "PearlSky Uganda",
-    category: "Executive Support",
-    filter: ["EXECUTIVE SUPPORT", "MARKETING", "OPERATIONS"],
-    subtitle: "Executive Assistant & Marketing Coordinator",
-    type: "Professional Project",
-    group: "professional",
-    description: "Executive support, operational coordination, customer operations and marketing coordination combined in one role within a travel and aviation business.",
-    overview: "PearlSky Uganda is a travel and aviation business where executive support, customer operations and marketing coordination came together in a single role — supporting leadership while keeping customers, partners and content moving.",
-    role: "Executive Assistant & Marketing Coordinator",
-    responsibilities: [
-      "Calendar and appointment management",
-      "Correspondence and meeting coordination",
-      "Travel arrangements",
-      "Document and report preparation",
-      "Task follow-up and stakeholder coordination",
-      "Customer enquiries, bookings and operational support",
-      "Marketing coordination and social media content",
-    ],
-    approach: "Combined dependable executive support with customer-facing coordination and consistent marketing communication — keeping leadership informed, customers answered and content published.",
-    deliverables: [
-      "Managed executive calendar and correspondence",
-      "Prepared documents and reports",
-      "Coordinated stakeholders and follow-up",
-      "Handled customer enquiries and bookings",
-      "Produced social media content",
-    ],
-    outcome: "This entry reflects the responsibilities performed in the role. No performance metrics are claimed.",
-    outcomeLabel: "Outcomes & value",
-    tools: ["Google Workspace", "Canva", "[CRM tool to be confirmed]"],
-  },
-  {
-    number: "04",
-    name: "Tribute",
-    category: "Marketing",
-    filter: ["MARKETING"],
-    subtitle: "Social Media Content & Creative Support",
-    type: "Professional Project",
-    group: "professional",
-    description: "Social media content creation and creative design support for Tribute, a business associated with Maalim Group.",
-    overview: "Tribute (tribute.co.ke) is a business associated with Maalim Group. Its social media presence is supported with content creation and visual creative work aligned to the brand.",
-    role: "Social Media Content & Creative Support",
-    responsibilities: [
-      "Social media content creation",
-      "Visual creative design",
-      "Content support aligned to the brand",
-    ],
-    approach: "Created social media content and visuals that fit the brand's voice, using Canva as the main design tool.",
-    deliverables: ["Published social media creatives — examples to be added below"],
-    outcome: "Visual examples of published social media creatives will be added here. No campaign results are claimed until they can be verified.",
-    outcomeLabel: "Outcomes & value",
-    tools: ["Canva", "[Other tools to be confirmed]"],
-  },
-  {
-    number: "05",
-    name: "Chimpanzee Sanctuary & Wildlife Trust",
-    category: "Customer Experience",
-    filter: ["CUSTOMER EXPERIENCE", "OPERATIONS"],
-    subtitle: "Customer Relations & Operations",
-    type: "Professional Project",
-    group: "professional",
-    description: "Customer communication and operational coordination within a conservation and tourism environment.",
-    overview: "A conservation and tourism organisation where customer communication and operational coordination directly shaped the visitor experience.",
-    role: "Customer Relations & Operations Coordinator",
-    responsibilities: [
-      "Visitor and customer communication",
-      "Customer relations support",
-      "Operational coordination",
-    ],
-    approach: "Kept communication with visitors and partners clear and responsive while supporting the day-to-day operations behind the experience.",
-    deliverables: ["Responsive customer communication", "Coordinated operational support"],
-    outcome: "This complementary experience demonstrates transferable communication, coordination and service skills.",
-    outcomeLabel: "Outcomes & value",
-    tools: ["[Tools to be confirmed]"],
-  },
-  {
-    number: "06",
-    name: "Keju Designs",
-    category: "Customer Experience",
-    filter: ["CUSTOMER EXPERIENCE"],
-    subtitle: "Retail & Customer Experience",
-    type: "Professional Project",
-    group: "professional",
-    description: "Earlier retail experience supporting customers through product discovery and purchase.",
-    overview: "Retail showroom experience supporting customers through product discovery and purchase while contributing to showroom operations.",
-    role: "Retail Sales & Showroom Associate",
-    responsibilities: [
-      "Customer discovery and purchase support",
-      "Showroom operations",
-      "Customer experience",
-    ],
-    approach: "Focused on understanding what each customer needed and guiding them through the purchase with clear, helpful communication.",
-    deliverables: ["Customer sales and service support", "Showroom operations"],
-    outcome: "An earlier role that built the customer-facing foundation behind today's coordination work.",
-    outcomeLabel: "Outcomes & value",
-    tools: ["[Tools to be confirmed]"],
-  },
-];
-
 const demoProjects: Project[] = [
   {
     number: "01",
     name: "Executive Operations Dashboard",
-    category: "Operations",
-    filter: ["EXECUTIVE SUPPORT", "OPERATIONS"],
+    category: "Executive Support",
+    filter: ["EXECUTIVE SUPPORT"],
     subtitle: "Executive Workflow Demonstration",
     type: "Demonstration Project",
     group: "demo",
@@ -481,30 +320,35 @@ const demoProjects: Project[] = [
     outcomeLabel: "What this project demonstrates",
     tools: ["Google Sheets", "Google Docs"],
   },
-];
-
-const hiddenProjects: Project[] = [
   {
-    number: "—",
-    name: "Tandaza",
-    category: "Executive Support",
-    filter: [],
-    subtitle: "Business & Executive Support",
-    type: "Professional Project",
-    group: "professional",
-    description: "Business and executive support within a business associated with Maalim Group. This entry is prepared privately and will be published once its responsibilities and details are confirmed.",
-    overview: "Draft entry — to be completed once responsibilities and details are confirmed.",
-    role: "[To be confirmed]",
-    approach: "[To be confirmed]",
-    deliverables: [],
-    outcome: "Not yet published.",
-    outcomeLabel: "Outcomes & value",
-    tools: [],
-    hidden: true,
+    number: "06",
+    name: "AI-Assisted Executive Workflow",
+    category: "AI Workflows",
+    filter: ["AI WORKFLOWS"],
+    subtitle: "AI Workflow Demonstration",
+    type: "Demonstration Project",
+    group: "demo",
+    description: "A demonstration of AI-assisted steps in everyday executive work — first drafts of correspondence, meeting summaries and research briefs, always reviewed by a human before use.",
+    overview: "Routine tasks like drafting letters, summarising meetings and gathering background information can be sped up with AI. This demonstration shows a workflow where AI prepares the first version and a person reviews, corrects and approves it.",
+    role: "A self-initiated demonstration. All sample information is fictional.",
+    approach: "Used AI where it saves real time — first drafts, summaries and research — while keeping judgement, decisions and the final word with a human.",
+    process: [
+      "Identify repeatable tasks",
+      "Prepare first drafts with AI",
+      "Review and correct the output",
+      "Approve and send as a human",
+    ],
+    deliverables: [
+      "Correspondence first drafts",
+      "Meeting summary template",
+      "Research brief outline",
+      "Human review checklist",
+    ],
+    outcome: "How AI-assisted steps can speed up routine executive work while accuracy, tone and decisions stay under human control. All sample information is fictional; this workflow has not been used by a real company.",
+    outcomeLabel: "What this project demonstrates",
+    tools: ["ChatGPT", "Prompting"],
   },
 ];
-
-const projects = [...professionalProjects, ...demoProjects, ...hiddenProjects];
 
 const toolGroups = [
   {
@@ -543,6 +387,15 @@ function Placeholder({ label, portrait = false }: { label: string; portrait?: bo
         <strong>{label}</strong>
         <small>Image to be added</small>
       </div>
+    </div>
+  );
+}
+
+function ImageSlot({ label }: { label: string }) {
+  return (
+    <div className="project-slot" role="img" aria-label={`${label} — illustration coming soon`}>
+      <div className="placeholder-mark"><span /><span /></div>
+      <span className="slot-note">Illustration coming soon</span>
     </div>
   );
 }
@@ -608,10 +461,9 @@ function WorkSubhead({ label, note }: { label: string; note: string }) {
 }
 
 function ProjectCard({ project, total, onSelect }: { project: Project; total: number; onSelect: (project: Project) => void }) {
-  const thumb = project.evidence?.find((item) => item.caption.startsWith("Dashboard")) ?? project.evidence?.[0];
   return (
     <article className="project-card reveal">
-      {thumb ? <div className="placeholder placeholder-project project-thumb"><img src={thumb.src} alt={`${project.name} — dashboard evidence, demonstration data`} /></div> : <Placeholder label={project.name} />}
+      <ImageSlot label={project.name} />
       <div className="project-body">
         <div className="project-meta"><span>{project.number} / {String(total).padStart(2, "0")}</span><span>{project.type}</span></div>
         <p className="project-category">{project.category}</p>
@@ -641,7 +493,6 @@ function Portfolio() {
   }, []);
 
   const byFilter = (group: Project[]) => (filter === "ALL" ? group : group.filter((project) => project.filter.includes(filter)));
-  const visibleProfessional = byFilter(professionalProjects);
   const visibleDemo = byFilter(demoProjects);
 
   const scrollTo = (id: string) => {
@@ -664,7 +515,7 @@ function Portfolio() {
         <section id="home" className="hero section-pad">
           <div className="hero-copy reveal">
             <p className="eyebrow"><span /> Beverly Mumbi Njoroge</p>
-            <h1>Executive Assistant <em>| Executive Operations | Marketing Coordination</em></h1>
+            <h1>Executive Assistant <em>| Operations & AI Workflows</em></h1>
             <p className="hero-lede">Helping executives stay organised, informed, and one step ahead.</p>
             <p className="hero-lede hero-lede-small">Proactive executive support, dependable coordination, thoughtful communication, and practical digital solutions that keep work moving.</p>
             <div className="hero-actions">
@@ -677,7 +528,7 @@ function Portfolio() {
             <Placeholder portrait label="Beverly Mumbi Njoroge" />
             <div className="hero-monogram">BM</div>
           </div>
-          <div className="hero-scroll"><ArrowDown /><span>EXECUTIVE SUPPORT — OPERATIONS — CUSTOMER EXPERIENCE — MARKETING</span></div>
+          <div className="hero-scroll"><ArrowDown /><span>EXECUTIVE SUPPORT — OPERATIONS — AI WORKFLOWS — MARKETING</span></div>
         </section>
 
         <section className="statement-band section-pad">
@@ -714,16 +565,10 @@ function Portfolio() {
 
         <section id="work" className="work-section section-pad">
           <SectionIntro number="04" label="My Work" title="Selected work." copy="Practical projects that show how I think, organize, communicate and execute." />
-          <div className="filters reveal" aria-label="Filter projects">{["ALL", "EXECUTIVE SUPPORT", "OPERATIONS", "CUSTOMER EXPERIENCE", "MARKETING"].map((item) => <Button key={item} variant={filter === item ? "default" : "ghost"} size="sm" onClick={() => setFilter(item)} aria-pressed={filter === item}>{item}</Button>)}</div>
-          {visibleProfessional.length > 0 && (
-            <>
-              <WorkSubhead label="Professional Work" note="Real engagements and experience. Outcomes are stated only where they can be verified." />
-              <div className="project-grid">{visibleProfessional.map((project) => <ProjectCard key={project.name} project={project} total={professionalProjects.length} onSelect={setSelected} />)}</div>
-            </>
-          )}
+          <div className="filters reveal" aria-label="Filter projects">{["ALL", "EXECUTIVE SUPPORT", "AI WORKFLOWS", "MARKETING"].map((item) => <Button key={item} variant={filter === item ? "default" : "ghost"} size="sm" onClick={() => setFilter(item)} aria-pressed={filter === item}>{item}</Button>)}</div>
           {visibleDemo.length > 0 && (
             <>
-              <WorkSubhead label="Executive Support in Practice" note="Self-initiated demonstration projects, built with fictional sample information and clearly labelled." />
+              <WorkSubhead label="Demonstration Projects" note="Self-initiated demonstration projects, built with fictional sample information and clearly labelled." />
               <div className="project-grid project-grid-demo">{visibleDemo.map((project) => <ProjectCard key={project.name} project={project} total={demoProjects.length} onSelect={setSelected} />)}</div>
             </>
           )}
@@ -767,11 +612,11 @@ function Portfolio() {
             <Button size="lg" disabled aria-label="Email address to be added">Get in touch <ArrowRight /></Button>
             <small>Contact button will activate when an email address is added.</small>
           </div>
-          <div className="contact-card reveal"><p>Beverly Mumbi Njoroge</p><div><MapPin /><span>Nairobi, Kenya</span></div><div><Mail /><span>[ADD EMAIL]</span></div><div><ExternalLink /><span>[ADD LINKEDIN]</span></div></div>
+          <div className="contact-card reveal"><p>Beverly Mumbi Njoroge</p><div><MapPin /><span>Nairobi, Kenya</span></div></div>
         </section>
       </main>
 
-      <footer><div><strong>Beverly Mumbi Njoroge</strong><p>Executive Assistant • Executive Operations • Marketing Coordination</p></div><div><span>Nairobi, Kenya</span><span>© 2026 Beverly Mumbi Njoroge</span></div></footer>
+      <footer><div><strong>Beverly Mumbi Njoroge</strong><p>Executive Assistant • Operations & AI Workflows</p></div><div><span>Nairobi, Kenya</span><span>© 2026 Beverly Mumbi Njoroge</span></div></footer>
 
       <Dialog open={Boolean(selected)} onOpenChange={(open) => !open && setSelected(null)}>
         {selected && <DialogContent className="case-dialog">
