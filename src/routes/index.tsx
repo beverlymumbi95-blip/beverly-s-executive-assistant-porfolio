@@ -7,7 +7,6 @@ import {
   ChevronLeft,
   ChevronRight,
   ExternalLink,
-  Mail,
   MapPin,
   Menu,
   Sparkles,
@@ -38,14 +37,14 @@ import execWeekly2 from "@/assets/exec-weekly-2.png.asset.json";
 import execPriority from "@/assets/exec-priority.png.asset.json";
 
 const description =
-  "Beverly Mumbi Njoroge is a Nairobi-based Executive Assistant combining proactive executive support, structured operations and clear communication, with complementary strengths in marketing coordination and customer experience.";
+  "Beverly Mumbi Njoroge is a Nairobi-based Executive Assistant combining proactive executive support, structured operations and clear communication, with supporting strengths in marketing and AI-assisted workflows.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Beverly Mumbi Njoroge | Executive Assistant & Executive Operations" },
+      { title: "Beverly Mumbi Njoroge | Executive Assistant | Operations & AI Workflows" },
       { name: "description", content: description },
-      { property: "og:title", content: "Beverly Mumbi Njoroge | Executive Assistant & Executive Operations" },
+      { property: "og:title", content: "Beverly Mumbi Njoroge | Executive Assistant | Operations & AI Workflows" },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/" },
@@ -87,21 +86,13 @@ const services = [
       "Action trackers & deadline management",
       "Workflow & process documentation",
       "Cross-functional coordination",
+      "Customer enquiries & follow-up",
+      "CRM & record management",
+      "Stakeholder communication",
     ],
   },
   {
     number: "03",
-    title: "Stakeholder & Customer Experience",
-    items: [
-      "Customer enquiries & follow-up",
-      "Stakeholder communication",
-      "CRM & record management",
-      "Booking & service coordination",
-      "Relationship management & issue resolution",
-    ],
-  },
-  {
-    number: "04",
     title: "Marketing & Digital Support",
     items: [
       "Marketing coordination",
@@ -166,8 +157,8 @@ const demoProjects: Project[] = [
   {
     number: "01",
     name: "Executive Operations Dashboard",
-    category: "Operations",
-    filter: ["EXECUTIVE SUPPORT", "OPERATIONS"],
+    category: "Executive Support",
+    filter: ["EXECUTIVE SUPPORT"],
     subtitle: "Executive Workflow Demonstration",
     type: "Demonstration Project",
     group: "demo",
@@ -329,6 +320,34 @@ const demoProjects: Project[] = [
     outcomeLabel: "What this project demonstrates",
     tools: ["Google Sheets", "Google Docs"],
   },
+  {
+    number: "06",
+    name: "AI-Assisted Executive Workflow",
+    category: "AI Workflows",
+    filter: ["AI WORKFLOWS"],
+    subtitle: "AI Workflow Demonstration",
+    type: "Demonstration Project",
+    group: "demo",
+    description: "A demonstration of AI-assisted steps in everyday executive work — first drafts of correspondence, meeting summaries and research briefs, always reviewed by a human before use.",
+    overview: "Routine tasks like drafting letters, summarising meetings and gathering background information can be sped up with AI. This demonstration shows a workflow where AI prepares the first version and a person reviews, corrects and approves it.",
+    role: "A self-initiated demonstration. All sample information is fictional.",
+    approach: "Used AI where it saves real time — first drafts, summaries and research — while keeping judgement, decisions and the final word with a human.",
+    process: [
+      "Identify repeatable tasks",
+      "Prepare first drafts with AI",
+      "Review and correct the output",
+      "Approve and send as a human",
+    ],
+    deliverables: [
+      "Correspondence first drafts",
+      "Meeting summary template",
+      "Research brief outline",
+      "Human review checklist",
+    ],
+    outcome: "How AI-assisted steps can speed up routine executive work while accuracy, tone and decisions stay under human control. All sample information is fictional; this workflow has not been used by a real company.",
+    outcomeLabel: "What this project demonstrates",
+    tools: ["ChatGPT", "Prompting"],
+  },
 ];
 
 const toolGroups = [
@@ -368,6 +387,15 @@ function Placeholder({ label, portrait = false }: { label: string; portrait?: bo
         <strong>{label}</strong>
         <small>Image to be added</small>
       </div>
+    </div>
+  );
+}
+
+function ImageSlot({ label }: { label: string }) {
+  return (
+    <div className="project-slot" role="img" aria-label={`${label} — illustration coming soon`}>
+      <div className="placeholder-mark"><span /><span /></div>
+      <span className="slot-note">Illustration coming soon</span>
     </div>
   );
 }
@@ -433,10 +461,9 @@ function WorkSubhead({ label, note }: { label: string; note: string }) {
 }
 
 function ProjectCard({ project, total, onSelect }: { project: Project; total: number; onSelect: (project: Project) => void }) {
-  const thumb = project.evidence?.find((item) => item.caption.startsWith("Dashboard")) ?? project.evidence?.[0];
   return (
     <article className="project-card reveal">
-      {thumb ? <div className="placeholder placeholder-project project-thumb"><img src={thumb.src} alt={`${project.name} — dashboard evidence, demonstration data`} /></div> : <Placeholder label={project.name} />}
+      <ImageSlot label={project.name} />
       <div className="project-body">
         <div className="project-meta"><span>{project.number} / {String(total).padStart(2, "0")}</span><span>{project.type}</span></div>
         <p className="project-category">{project.category}</p>
@@ -466,7 +493,6 @@ function Portfolio() {
   }, []);
 
   const byFilter = (group: Project[]) => (filter === "ALL" ? group : group.filter((project) => project.filter.includes(filter)));
-  const visibleProfessional = byFilter(professionalProjects);
   const visibleDemo = byFilter(demoProjects);
 
   const scrollTo = (id: string) => {
@@ -489,7 +515,7 @@ function Portfolio() {
         <section id="home" className="hero section-pad">
           <div className="hero-copy reveal">
             <p className="eyebrow"><span /> Beverly Mumbi Njoroge</p>
-            <h1>Executive Assistant <em>| Executive Operations | Marketing Coordination</em></h1>
+            <h1>Executive Assistant <em>| Operations & AI Workflows</em></h1>
             <p className="hero-lede">Helping executives stay organised, informed, and one step ahead.</p>
             <p className="hero-lede hero-lede-small">Proactive executive support, dependable coordination, thoughtful communication, and practical digital solutions that keep work moving.</p>
             <div className="hero-actions">
@@ -502,7 +528,7 @@ function Portfolio() {
             <Placeholder portrait label="Beverly Mumbi Njoroge" />
             <div className="hero-monogram">BM</div>
           </div>
-          <div className="hero-scroll"><ArrowDown /><span>EXECUTIVE SUPPORT — OPERATIONS — CUSTOMER EXPERIENCE — MARKETING</span></div>
+          <div className="hero-scroll"><ArrowDown /><span>EXECUTIVE SUPPORT — OPERATIONS — AI WORKFLOWS — MARKETING</span></div>
         </section>
 
         <section className="statement-band section-pad">
@@ -539,16 +565,10 @@ function Portfolio() {
 
         <section id="work" className="work-section section-pad">
           <SectionIntro number="04" label="My Work" title="Selected work." copy="Practical projects that show how I think, organize, communicate and execute." />
-          <div className="filters reveal" aria-label="Filter projects">{["ALL", "EXECUTIVE SUPPORT", "OPERATIONS", "CUSTOMER EXPERIENCE", "MARKETING"].map((item) => <Button key={item} variant={filter === item ? "default" : "ghost"} size="sm" onClick={() => setFilter(item)} aria-pressed={filter === item}>{item}</Button>)}</div>
-          {visibleProfessional.length > 0 && (
-            <>
-              <WorkSubhead label="Professional Work" note="Real engagements and experience. Outcomes are stated only where they can be verified." />
-              <div className="project-grid">{visibleProfessional.map((project) => <ProjectCard key={project.name} project={project} total={professionalProjects.length} onSelect={setSelected} />)}</div>
-            </>
-          )}
+          <div className="filters reveal" aria-label="Filter projects">{["ALL", "EXECUTIVE SUPPORT", "AI WORKFLOWS", "MARKETING"].map((item) => <Button key={item} variant={filter === item ? "default" : "ghost"} size="sm" onClick={() => setFilter(item)} aria-pressed={filter === item}>{item}</Button>)}</div>
           {visibleDemo.length > 0 && (
             <>
-              <WorkSubhead label="Executive Support in Practice" note="Self-initiated demonstration projects, built with fictional sample information and clearly labelled." />
+              <WorkSubhead label="Demonstration Projects" note="Self-initiated demonstration projects, built with fictional sample information and clearly labelled." />
               <div className="project-grid project-grid-demo">{visibleDemo.map((project) => <ProjectCard key={project.name} project={project} total={demoProjects.length} onSelect={setSelected} />)}</div>
             </>
           )}
@@ -592,11 +612,11 @@ function Portfolio() {
             <Button size="lg" disabled aria-label="Email address to be added">Get in touch <ArrowRight /></Button>
             <small>Contact button will activate when an email address is added.</small>
           </div>
-          <div className="contact-card reveal"><p>Beverly Mumbi Njoroge</p><div><MapPin /><span>Nairobi, Kenya</span></div><div><Mail /><span>[ADD EMAIL]</span></div><div><ExternalLink /><span>[ADD LINKEDIN]</span></div></div>
+          <div className="contact-card reveal"><p>Beverly Mumbi Njoroge</p><div><MapPin /><span>Nairobi, Kenya</span></div></div>
         </section>
       </main>
 
-      <footer><div><strong>Beverly Mumbi Njoroge</strong><p>Executive Assistant • Executive Operations • Marketing Coordination</p></div><div><span>Nairobi, Kenya</span><span>© 2026 Beverly Mumbi Njoroge</span></div></footer>
+      <footer><div><strong>Beverly Mumbi Njoroge</strong><p>Executive Assistant • Operations & AI Workflows</p></div><div><span>Nairobi, Kenya</span><span>© 2026 Beverly Mumbi Njoroge</span></div></footer>
 
       <Dialog open={Boolean(selected)} onOpenChange={(open) => !open && setSelected(null)}>
         {selected && <DialogContent className="case-dialog">
