@@ -35,6 +35,14 @@ import execKpi from "@/assets/exec-kpi.png.asset.json";
 import execWeekly1 from "@/assets/exec-weekly-1.png.asset.json";
 import execWeekly2 from "@/assets/exec-weekly-2.png.asset.json";
 import execPriority from "@/assets/exec-priority.png.asset.json";
+import project01Image from "@/assets/project-01-executive-operations-dashboard.png.asset.json";
+import project02Image from "@/assets/project-02-executive-calendar-management-system.png.asset.json";
+import project03Image from "@/assets/project-03-executive-meeting-brief-pack.png.asset.json";
+import project04Image from "@/assets/project-04-executive-travel-logistics-planner.png.asset.json";
+import project05Image from "@/assets/project-05-meeting-to-minutes-action-tracker.png.asset.json";
+import project06Image from "@/assets/project-06-inbox-triage-reply-drafting.png.asset.json";
+import project07Image from "@/assets/project-07-ai-assisted-meeting-briefing.png.asset.json";
+import pearlskySocialImage from "@/assets/pearlsky-social-media.png.asset.json";
 
 const description =
   "Beverly Mumbi Njoroge is a Nairobi-based Executive Assistant combining proactive executive support, structured operations and clear communication, with supporting strengths in marketing and AI-assisted workflows.";
@@ -135,54 +143,38 @@ type Project = {
   number: string;
   name: string;
   category: string;
-  filter: string[];
+  filter: string;
   subtitle: string;
-  type: string;
-  group: "professional" | "demo";
   description: string;
-  overview: string;
-  role: string;
-  responsibilities?: string[];
-  approach: string;
-  process?: string[];
-  deliverables: string[];
-  outcome: string;
-  outcomeLabel: string;
   tools: string[];
+  image?: string;
+  clientWork?: boolean;
+  action?: "case-study" | "gallery";
+  gallery?: { src: string; alt: string }[];
   evidence?: { src: string; caption: string }[];
-  hidden?: boolean;
+  caseStudy?: {
+    overview: string;
+    role: string;
+    responsibilities?: string[];
+    approach: string;
+    process?: string[];
+    deliverables: string[];
+    outcome: string;
+    outcomeLabel: string;
+  };
 };
 
-const demoProjects: Project[] = [
+const projects: Project[] = [
   {
     number: "01",
     name: "Executive Operations Dashboard",
     category: "Executive Support",
-    filter: ["EXECUTIVE SUPPORT"],
-    subtitle: "Executive Workflow Demonstration",
-    type: "Demonstration Project",
-    group: "demo",
-    description: "A dashboard concept bringing executive priorities, tasks, deadlines, meetings, follow-ups and weekly reporting into one view.",
-    overview: "Executive work involves changing priorities and information moving across meetings, tasks and stakeholders. This demonstration shows how one organised dashboard could keep an executive's week under control — priorities, status, KPIs, meetings and follow-ups in a single view.",
-    role: "Designed and built as a self-initiated demonstration. All data is fictional.",
-    approach: "Grouped information by urgency, status and decision value, then designed a concise weekly review structure so nothing important sits hidden in a spreadsheet.",
-    process: [
-      "Map executive information",
-      "Set priority logic",
-      "Build status views",
-      "Add KPIs and meetings",
-      "Create weekly report",
-    ],
-    deliverables: [
-      "Priority dashboard",
-      "Task and deadline tracker",
-      "Meeting register",
-      "KPI view",
-      "Weekly report",
-    ],
-    outcome: "How structured executive support keeps priorities, commitments and follow-ups visible, prioritised and owned — using demonstration data only. This system has not been used by a real company.",
-    outcomeLabel: "What this project demonstrates",
+    filter: "EXECUTIVE SUPPORT",
+    subtitle: "Executive Workflow System",
+    description: "A priority dashboard that scores every task automatically and brings priorities, meetings, KPIs and a weekly report into one view.",
     tools: ["Google Sheets"],
+    image: project01Image.url,
+    action: "case-study",
     evidence: [
       { src: execReadme.url, caption: "Read me" },
       { src: execDash1.url, caption: "Dashboard (1 of 2)" },
@@ -194,159 +186,134 @@ const demoProjects: Project[] = [
       { src: execWeekly2.url, caption: "Weekly report (2 of 2)" },
       { src: execPriority.url, caption: "Priority logic" },
     ],
+    caseStudy: {
+      overview: "Executive work involves shifting priorities and information across meetings, tasks and stakeholders. This dashboard brings priorities, status, KPIs, meetings and follow-ups into one clear weekly view.",
+      role: "Designed and built a structured executive workflow system in Google Sheets.",
+      approach: "Grouped information by urgency, status and decision value, then designed a concise weekly review structure so important items remain visible.",
+      process: ["Map executive information", "Set priority logic", "Build status views", "Add KPIs and meetings", "Create weekly report"],
+      deliverables: ["Priority dashboard", "Task and deadline tracker", "Meeting register", "KPI view", "Weekly report"],
+      outcome: "A clear view of priorities, commitments and follow-up ownership.",
+      outcomeLabel: "What this project shows",
+    },
   },
   {
     number: "02",
+    name: "Executive Calendar Management System",
+    category: "Executive Support",
+    filter: "EXECUTIVE SUPPORT",
+    subtitle: "Calendar Management System",
+    description: "A calendar structure for a busy executive, with priority rules, buffers between meetings, protected focus time and a recurring meeting guide.",
+    tools: ["Calendar Management", "Scheduling", "Process Design"],
+    image: project02Image.url,
+  },
+  {
+    number: "03",
+    name: "Executive Meeting Brief Pack",
+    category: "Executive Support",
+    filter: "EXECUTIVE SUPPORT",
+    subtitle: "Meeting Preparation System",
+    description: "A briefing pack for every important meeting: objective, agenda, background, decisions needed, and actions with owners.",
+    tools: ["Word", "Meeting Preparation"],
+    image: project03Image.url,
+  },
+  {
+    number: "04",
+    name: "Executive Travel & Logistics Planner",
+    category: "Executive Support",
+    filter: "EXECUTIVE SUPPORT",
+    subtitle: "Travel Planning System",
+    description: "A planner for one business trip: itinerary, meetings, transport, accommodation, contacts, checklist and contingency plan.",
+    tools: ["Google Sheets", "Logistics", "Planning"],
+    image: project04Image.url,
+  },
+  {
+    number: "05",
+    name: "Meeting to Minutes to Action Tracker",
+    category: "AI Workflows",
+    filter: "AI WORKFLOWS",
+    subtitle: "AI-Assisted Workflow",
+    description: "A meeting transcript becomes minutes and a tracker of actions with owners and deadlines, checked by me before sharing.",
+    tools: ["ChatGPT", "Prompting", "Follow-up"],
+    image: project05Image.url,
+  },
+  {
+    number: "06",
+    name: "Inbox Triage & Reply Drafting",
+    category: "AI Workflows",
+    filter: "AI WORKFLOWS",
+    subtitle: "AI-Assisted Workflow",
+    description: "A busy inbox sorted into urgent, reply, delegate and read later, with drafted replies in the executive’s tone for approval.",
+    tools: ["ChatGPT", "Outlook", "Prompting"],
+    image: project06Image.url,
+  },
+  {
+    number: "07",
+    name: "AI-Assisted Meeting Briefing",
+    category: "AI Workflows",
+    filter: "AI WORKFLOWS",
+    subtitle: "AI-Assisted Workflow",
+    description: "A one-page brief built only from verified source notes, with gaps flagged instead of guessed.",
+    tools: ["ChatGPT", "Research", "Prompting"],
+    image: project07Image.url,
+  },
+  {
+    number: "08",
+    name: "Weekly Executive Report",
+    category: "AI Workflows",
+    filter: "AI WORKFLOWS",
+    subtitle: "AI-Assisted Workflow",
+    description: "Tracker data turned into a one-page weekly report, with every number checked against the tracker.",
+    tools: ["ChatGPT", "Google Sheets", "Reporting"],
+  },
+  {
+    number: "09",
+    name: "Tribute: Social Media Content",
+    category: "Marketing",
+    filter: "MARKETING",
+    subtitle: "Social Media Content & Creative Design",
+    description: "Instagram posters designed in Canva for Tribute.",
+    tools: ["Canva", "Instagram", "Content Creation"],
+    clientWork: true,
+    action: "gallery",
+    gallery: [],
+  },
+  {
+    number: "10",
+    name: "PearlSky Uganda: Social Media Content",
+    category: "Marketing",
+    filter: "MARKETING",
+    subtitle: "Social Media Content & Creative Design",
+    description: "Instagram posters designed in Canva for PearlSky Uganda, a travel and aviation business.",
+    tools: ["Canva", "Instagram", "Content Creation"],
+    image: pearlskySocialImage.url,
+    clientWork: true,
+    action: "gallery",
+    gallery: [{ src: pearlskySocialImage.url, alt: "PearlSky Uganda social media poster" }],
+  },
+  {
+    number: "11",
     name: "Marketing Performance Dashboard",
     category: "Marketing",
-    filter: ["MARKETING"],
-    subtitle: "Reporting Demonstration",
-    type: "Demonstration Project",
-    group: "demo",
-    description: "A Google Sheets dashboard concept for understanding marketing activity through clearly labelled demonstration data.",
-    overview: "Marketing information is often spread across channels and difficult to compare month to month. This demonstration creates one readable view of reach, engagement, CTR, leads, conversions and content performance.",
-    role: "Designed and built as a self-initiated demonstration. All data is fictional.",
-    approach: "Structured demonstration data around the questions a marketing manager would need to answer quickly — what is working, what changed and where attention is needed.",
-    process: [
-      "Define reporting questions",
-      "Structure demonstration data",
-      "Create KPI views",
-      "Compare monthly activity",
-      "Review readability",
-    ],
-    deliverables: [
-      "Reach and engagement view",
-      "CTR and lead view",
-      "Conversion view",
-      "Content comparison",
-      "Monthly summary",
-    ],
-    outcome: "Marketing measurement, data organisation and concise reporting using demonstration data only. This system has not been used by a real company.",
-    outcomeLabel: "What this project demonstrates",
-    tools: ["Google Sheets", "Google Analytics concepts"],
+    filter: "MARKETING",
+    subtitle: "Reporting System",
+    description: "A Google Sheets dashboard for understanding marketing activity across reach, engagement, leads and conversions.",
+    tools: ["Google Sheets", "Analytics", "Reporting"],
+    action: "case-study",
     evidence: [
       { src: pearlskyDashboard.url, caption: "Dashboard view" },
       { src: pearlskyReadme.url, caption: "Read me & metric definitions" },
       { src: pearlskyMonthly.url, caption: "Monthly summary" },
       { src: pearlskyComparison.url, caption: "Content comparison" },
     ],
-  },
-  {
-    number: "03",
-    name: "The Executive Command Centre",
-    category: "Executive Support",
-    filter: ["EXECUTIVE SUPPORT"],
-    subtitle: "Executive Workflow Demonstration",
-    type: "Demonstration Project",
-    group: "demo",
-    description: "A sample executive workflow dashboard bringing weekly priorities, calendar overview, outstanding tasks, deadlines, follow-ups and reminders into one place.",
-    overview: "Executives juggle priorities across meetings, decisions and follow-ups. This demonstration shows how a single, well-organised view could keep the week under control — not a generic to-do list, but a professional executive workflow.",
-    role: "A self-initiated demonstration. All sample information is fictional.",
-    approach: "Organised the week around what matters most: top priorities first, then calendar commitments, then the tasks, deadlines, follow-ups and reminders that keep everything else moving.",
-    process: [
-      "Gather the week's priorities",
-      "Structure calendar and task views",
-      "Track follow-ups and reminders",
-      "Review and adjust weekly",
-    ],
-    deliverables: [
-      "Weekly priorities view",
-      "Calendar overview",
-      "Task and deadline tracker",
-      "Follow-up and reminder list",
-    ],
-    outcome: "How structured executive support keeps priorities, commitments and follow-ups visible in one place. All sample information is fictional; this system has not been used by a real company.",
-    outcomeLabel: "What this project demonstrates",
-    tools: ["Google Sheets", "Google Calendar"],
-  },
-  {
-    number: "04",
-    name: "The Executive Meeting Brief",
-    category: "Executive Support",
-    filter: ["EXECUTIVE SUPPORT"],
-    subtitle: "Meeting Preparation Demonstration",
-    type: "Demonstration Project",
-    group: "demo",
-    description: "A sample meeting preparation pack — objectives, agenda, background, discussion points, decisions required, actions with owners and a follow-up tracker.",
-    overview: "Meetings are only as useful as the preparation behind them. This demonstration shows a professional meeting pack an executive can walk in with — and the follow-up tracking that keeps decisions alive afterwards.",
-    role: "A self-initiated demonstration. All sample information is fictional.",
-    approach: "Built the pack so every meeting answers three questions before it starts: why we are meeting, what needs to be decided and who owns each action afterwards.",
-    process: [
-      "Define meeting objectives",
-      "Build the agenda",
-      "Compile background and discussion points",
-      "List decisions required and owners",
-      "Set follow-up tracking",
-    ],
-    deliverables: [
-      "Meeting objectives & agenda",
-      "Background brief",
-      "Discussion points",
-      "Decisions required & owners",
-      "Follow-up tracker",
-    ],
-    outcome: "Preparation and follow-through that help meetings end with clear decisions and owners. All sample information is fictional.",
-    outcomeLabel: "What this project demonstrates",
-    tools: ["Microsoft Word", "PowerPoint"],
-  },
-  {
-    number: "05",
-    name: "Executive Travel & Logistics Planner",
-    category: "Executive Support",
-    filter: ["EXECUTIVE SUPPORT"],
-    subtitle: "Travel Planning Demonstration",
-    type: "Demonstration Project",
-    group: "demo",
-    description: "A sample travel-planning document covering the itinerary, meeting schedule, transport and accommodation, important contacts, a preparation checklist and contingency notes.",
-    overview: "Multi-city executive travel requires critical details to stay accessible before and during the trip. This demonstration assembles a fictional trip into one practical planning document.",
-    role: "A self-initiated demonstration. All trip details are fictional.",
-    approach: "Prioritised decision-critical information first, then organised transport, accommodation, meetings and contacts around each stage of the journey — with contingencies planned before they are needed.",
-    process: [
-      "Map the itinerary",
-      "Sequence the meeting schedule",
-      "Organise transport and accommodation",
-      "Build a preparation checklist",
-      "Add contingency notes",
-    ],
-    deliverables: [
-      "Travel itinerary",
-      "Meeting schedule",
-      "Transport & accommodation details",
-      "Important contacts",
-      "Preparation checklist",
-      "Contingency notes",
-    ],
-    outcome: "Forward planning, attention to detail and contingency thinking for executive travel. All trip details are fictional.",
-    outcomeLabel: "What this project demonstrates",
-    tools: ["Google Sheets", "Google Docs"],
-  },
-  {
-    number: "06",
-    name: "AI-Assisted Executive Workflow",
-    category: "AI Workflows",
-    filter: ["AI WORKFLOWS"],
-    subtitle: "AI Workflow Demonstration",
-    type: "Demonstration Project",
-    group: "demo",
-    description: "A demonstration of AI-assisted steps in everyday executive work — first drafts of correspondence, meeting summaries and research briefs, always reviewed by a human before use.",
-    overview: "Routine tasks like drafting letters, summarising meetings and gathering background information can be sped up with AI. This demonstration shows a workflow where AI prepares the first version and a person reviews, corrects and approves it.",
-    role: "A self-initiated demonstration. All sample information is fictional.",
-    approach: "Used AI where it saves real time — first drafts, summaries and research — while keeping judgement, decisions and the final word with a human.",
-    process: [
-      "Identify repeatable tasks",
-      "Prepare first drafts with AI",
-      "Review and correct the output",
-      "Approve and send as a human",
-    ],
-    deliverables: [
-      "Correspondence first drafts",
-      "Meeting summary template",
-      "Research brief outline",
-      "Human review checklist",
-    ],
-    outcome: "How AI-assisted steps can speed up routine executive work while accuracy, tone and decisions stay under human control. All sample information is fictional; this workflow has not been used by a real company.",
-    outcomeLabel: "What this project demonstrates",
-    tools: ["ChatGPT", "Prompting"],
+    caseStudy: {
+      overview: "Marketing information is often spread across channels and difficult to compare month to month. This dashboard brings reach, engagement, CTR, leads, conversions and content performance into one readable view.",
+      role: "Designed and built a Google Sheets reporting system with clearly organised sample data.",
+      approach: "Structured the reporting around questions a marketing manager would need to answer quickly: what is working, what changed and where attention is needed.",
+      process: ["Define reporting questions", "Structure the data", "Create KPI views", "Compare monthly activity", "Review readability"],
+      deliverables: ["Reach and engagement view", "CTR and lead view", "Conversion view", "Content comparison", "Monthly summary"],
+      outcome: "A concise view for comparing marketing activity and identifying areas that may need attention.",
+      outcomeLabel: "What this project shows",
+    },
   },
 ];
 
