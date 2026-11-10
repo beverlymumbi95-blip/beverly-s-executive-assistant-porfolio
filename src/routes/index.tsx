@@ -417,15 +417,6 @@ function SectionIntro({ number, label, title, copy }: { number: string; label: s
   );
 }
 
-function WorkSubhead({ label, note }: { label: string; note: string }) {
-  return (
-    <div className="work-subhead reveal">
-      <h3>{label}</h3>
-      <p>{note}</p>
-    </div>
-  );
-}
-
 function ProjectCard({ project, total, onSelect, onGallery }: { project: Project; total: number; onSelect: (project: Project) => void; onGallery: (project: Project) => void }) {
   return (
     <article className="project-card reveal">
@@ -534,17 +525,19 @@ function Portfolio() {
         </section>
 
         <section id="work" className="work-section section-pad">
-          <SectionIntro number="04" label="My Work" title="My Work" copy="Systems and workflows I designed and built, using fictional sample data." />
+          <SectionIntro number="04" label="Portfolio" title="My Work" copy="Systems and workflows I designed and built, using fictional sample data." />
           <div className="filters reveal" aria-label="Filter projects">{[
             ["ALL", "All"],
             ["EXECUTIVE SUPPORT", "Executive Support"],
             ["AI WORKFLOWS", "AI Workflows"],
             ["MARKETING", "Marketing"],
           ].map(([value, label]) => <Button key={value} variant={filter === value ? "default" : "ghost"} size="sm" onClick={() => setFilter(value)} aria-pressed={filter === value}>{label}</Button>)}</div>
-          <div className="project-grid">{visibleProjects.map((project) => <>
-            {project.number === "05" && <p className="ai-work-note" key="ai-note">AI drafts. I review, correct and decide.</p>}
-            <ProjectCard key={project.name} project={project} total={11} onSelect={setSelected} onGallery={(item) => { setGalleryProject(item); setGalleryIndex(0); }} />
-          </>)}</div>
+          <div className="project-grid">{visibleProjects.flatMap((project) => project.number === "05"
+            ? [
+              <p className="ai-work-note" key="ai-note">AI drafts. I review, correct and decide.</p>,
+              <ProjectCard key={project.name} project={project} total={11} onSelect={setSelected} onGallery={(item) => { setGalleryProject(item); setGalleryIndex(0); }} />,
+            ]
+            : [<ProjectCard key={project.name} project={project} total={11} onSelect={setSelected} onGallery={(item) => { setGalleryProject(item); setGalleryIndex(0); }} />])}</div>
         </section>
 
         <section className="process-section section-pad">
