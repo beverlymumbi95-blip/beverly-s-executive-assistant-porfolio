@@ -358,11 +358,10 @@ function Placeholder({ label, portrait = false }: { label: string; portrait?: bo
   );
 }
 
-function ImageSlot({ label }: { label: string }) {
+function ImageSlot({ label, src }: { label: string; src?: string }) {
   return (
-    <div className="project-slot" role="img" aria-label={`${label} — illustration coming soon`}>
-      <div className="placeholder-mark"><span /><span /></div>
-      <span className="slot-note">Illustration coming soon</span>
+    <div className="project-slot" role={src ? undefined : "img"} aria-label={src ? undefined : `${label} — illustration coming soon`}>
+      {src ? <img src={src} alt={label} loading="lazy" /> : <span className="slot-note">Illustration coming soon</span>}
     </div>
   );
 }
@@ -388,7 +387,7 @@ function EvidenceSlider({ evidence }: { evidence: { src: string; caption: string
       }}
     >
       <div className="evidence-frame">
-        <img src={current.src} alt={`${current.caption} — demonstration data`} />
+        <img src={current.src} alt={current.caption} />
         {evidence.length > 1 && (
           <>
             <button type="button" className="evidence-arrow evidence-prev" onClick={() => go(-1)} aria-label="Previous image"><ChevronLeft /></button>
@@ -403,7 +402,7 @@ function EvidenceSlider({ evidence }: { evidence: { src: string; caption: string
             <button key={item.caption} type="button" className={dot === index ? "is-active" : ""} onClick={() => setIndex(dot)} aria-label={`Show ${item.caption}`} aria-current={dot === index} />
           ))}
         </div>
-        <span className="evidence-caption">{current.caption} — demonstration data</span>
+        <span className="evidence-caption">{current.caption}</span>
       </figcaption>
     </figure>
   );
@@ -418,27 +417,19 @@ function SectionIntro({ number, label, title, copy }: { number: string; label: s
   );
 }
 
-function WorkSubhead({ label, note }: { label: string; note: string }) {
-  return (
-    <div className="work-subhead reveal">
-      <h3>{label}</h3>
-      <p>{note}</p>
-    </div>
-  );
-}
-
-function ProjectCard({ project, total, onSelect }: { project: Project; total: number; onSelect: (project: Project) => void }) {
+function ProjectCard({ project, total, onSelect, onGallery }: { project: Project; total: number; onSelect: (project: Project) => void; onGallery: (project: Project) => void }) {
   return (
     <article className="project-card reveal">
-      <ImageSlot label={project.name} />
+      <ImageSlot label={project.name} src={project.image} />
       <div className="project-body">
-        <div className="project-meta"><span>{project.number} / {String(total).padStart(2, "0")}</span><span>{project.type}</span></div>
+        <div className="project-meta"><span>{project.number} / {String(total).padStart(2, "0")}</span>{project.clientWork && <span className="project-client-label">Client Work</span>}</div>
         <p className="project-category">{project.category}</p>
         <h3>{project.name}</h3>
         <h4>{project.subtitle}</h4>
         <p>{project.description}</p>
         <div className="skill-list">{project.tools.map((tool) => <span key={tool}>{tool}</span>)}</div>
-        <Button variant="outline" onClick={() => onSelect(project)}>View case study <ExternalLink /></Button>
+        {project.action === "case-study" && <Button variant="outline" onClick={() => onSelect(project)}>View case study <ExternalLink /></Button>}
+        {project.action === "gallery" && <Button variant="outline" onClick={() => onGallery(project)}>View gallery <ExternalLink /></Button>}
       </div>
     </article>
   );
@@ -449,6 +440,8 @@ function Portfolio() {
   const [scrolled, setScrolled] = useState(false);
   const [filter, setFilter] = useState("ALL");
   const [selected, setSelected] = useState<Project | null>(null);
+  const [galleryProject, setGalleryProject] = useState<Project | null>(null);
+  const [galleryIndex, setGalleryIndex] = useState(0);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 40);
@@ -457,10 +450,11 @@ function Portfolio() {
     const observer = new IntersectionObserver((entries) => entries.forEach((entry) => entry.isIntersecting && entry.target.classList.add("is-visible")), { threshold: 0.12 });
     document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
     return () => { window.removeEventListener("scroll", handleScroll); observer.disconnect(); };
-  }, []);
+  }, [filter]);
 
-  const byFilter = (group: Project[]) => (filter === "ALL" ? group : group.filter((project) => project.filter.includes(filter)));
-  const visibleDemo = byFilter(demoProjects);
+  const visibleProjects = filter === "ALL" ? projects : projects.filter((project) => project.filter === filter);
+  const galleryImages = galleryProject?.gallery ?? [];
+  const galleryImage = galleryImages[galleryIndex];
 
   const scrollTo = (id: string) => {
     setMenuOpen(false);
@@ -531,14 +525,19 @@ function Portfolio() {
         </section>
 
         <section id="work" className="work-section section-pad">
-          <SectionIntro number="04" label="My Work" title="Selected work." copy="Practical projects that show how I think, organize, communicate and execute." />
-          <div className="filters reveal" aria-label="Filter projects">{["ALL", "EXECUTIVE SUPPORT", "AI WORKFLOWS", "MARKETING"].map((item) => <Button key={item} variant={filter === item ? "default" : "ghost"} size="sm" onClick={() => setFilter(item)} aria-pressed={filter === item}>{item}</Button>)}</div>
-          {visibleDemo.length > 0 && (
-            <>
-              <WorkSubhead label="Demonstration Projects" note="Self-initiated demonstration projects, built with fictional sample information and clearly labelled." />
-              <div className="project-grid project-grid-demo">{visibleDemo.map((project) => <ProjectCard key={project.name} project={project} total={demoProjects.length} onSelect={setSelected} />)}</div>
-            </>
-          )}
+          <SectionIntro number="04" label="Portfolio" title="My Work" copy="Systems and workflows I designed and built, using fictional sample data." />
+          <div className="filters reveal" aria-label="Filter projects">{[
+            ["ALL", "All"],
+            ["EXECUTIVE SUPPORT", "Executive Support"],
+            ["AI WORKFLOWS", "AI Workflows"],
+            ["MARKETING", "Marketing"],
+          ].map(([value, label]) => <Button key={value} variant={filter === value ? "default" : "ghost"} size="sm" onClick={() => setFilter(value)} aria-pressed={filter === value}>{label}</Button>)}</div>
+          <div className="project-grid">{visibleProjects.flatMap((project) => project.number === "05"
+            ? [
+              <p className="ai-work-note" key="ai-note">AI drafts. I review, correct and decide.</p>,
+              <ProjectCard key={project.name} project={project} total={11} onSelect={setSelected} onGallery={(item) => { setGalleryProject(item); setGalleryIndex(0); }} />,
+            ]
+            : [<ProjectCard key={project.name} project={project} total={11} onSelect={setSelected} onGallery={(item) => { setGalleryProject(item); setGalleryIndex(0); }} />])}</div>
         </section>
 
         <section className="process-section section-pad">
@@ -586,21 +585,35 @@ function Portfolio() {
       <footer><div><strong>Beverly Mumbi Njoroge</strong><p>Executive Assistant • Operations & AI Workflows</p></div><div><span>Nairobi, Kenya</span><span>© 2026 Beverly Mumbi Njoroge</span></div></footer>
 
       <Dialog open={Boolean(selected)} onOpenChange={(open) => !open && setSelected(null)}>
-        {selected && <DialogContent className="case-dialog">
-          <DialogHeader><div className="case-labels"><span>{selected.type}</span><span>{selected.category}</span></div><DialogTitle>{selected.name}</DialogTitle><DialogDescription>{selected.subtitle}</DialogDescription></DialogHeader>
+        {selected?.caseStudy && <DialogContent className="case-dialog">
+          <DialogHeader><div className="case-labels"><span>{selected.category}</span></div><DialogTitle>{selected.name}</DialogTitle><DialogDescription>{selected.subtitle}</DialogDescription></DialogHeader>
           <div className="case-visual">{selected.evidence ? <EvidenceSlider evidence={selected.evidence} /> : <Placeholder label={selected.name} />}</div>
           <div className="case-content">
-            <section><h3>Overview</h3><p>{selected.overview}</p></section>
+            <section><h3>Overview</h3><p>{selected.caseStudy.overview}</p></section>
             <div className="case-columns">
-              <section><h3>My role</h3><p>{selected.role}</p></section>
+              <section><h3>My role</h3><p>{selected.caseStudy.role}</p></section>
               <section><h3>Tools used</h3><div className="tags">{selected.tools.map((tool) => <span key={tool}>{tool}</span>)}</div></section>
             </div>
-            {selected.responsibilities && <section><h3>Responsibilities</h3><ul>{selected.responsibilities.map((item) => <li key={item}><Check />{item}</li>)}</ul></section>}
-            <section><h3>My approach</h3><p>{selected.approach}</p></section>
-            {selected.process && <section><h3>Process</h3><ol>{selected.process.map((step, index) => <li key={step}><span>0{index + 1}</span>{step}</li>)}</ol></section>}
-            {selected.deliverables.length > 0 && <section><h3>Deliverables</h3><ul>{selected.deliverables.map((item) => <li key={item}><Check />{item}</li>)}</ul></section>}
-            <section className="case-demonstrates"><h3>{selected.outcomeLabel}</h3><p>{selected.outcome}</p></section>
+            {selected.caseStudy.responsibilities && <section><h3>Responsibilities</h3><ul>{selected.caseStudy.responsibilities.map((item) => <li key={item}><Check />{item}</li>)}</ul></section>}
+            <section><h3>My approach</h3><p>{selected.caseStudy.approach}</p></section>
+            {selected.caseStudy.process && <section><h3>Process</h3><ol>{selected.caseStudy.process.map((step, index) => <li key={step}><span>0{index + 1}</span>{step}</li>)}</ol></section>}
+            {selected.caseStudy.deliverables.length > 0 && <section><h3>Deliverables</h3><ul>{selected.caseStudy.deliverables.map((item) => <li key={item}><Check />{item}</li>)}</ul></section>}
+            <section className="case-demonstrates"><h3>{selected.caseStudy.outcomeLabel}</h3><p>{selected.caseStudy.outcome}</p></section>
+            <p className="case-sample-note">This project uses fictional sample data.</p>
           </div>
+        </DialogContent>}
+      </Dialog>
+      <Dialog open={Boolean(galleryProject)} onOpenChange={(open) => !open && setGalleryProject(null)}>
+        {galleryProject && <DialogContent className="gallery-dialog">
+          <DialogHeader><DialogTitle>{galleryProject.name}</DialogTitle><DialogDescription>{galleryProject.subtitle}</DialogDescription></DialogHeader>
+          <div className="gallery-stage">
+            {galleryImage ? <img src={galleryImage.src} alt={galleryImage.alt} /> : <ImageSlot label={galleryProject.name} />}
+            {galleryImages.length > 1 && <>
+              <Button variant="outline" size="icon" className="gallery-arrow gallery-prev" aria-label="Previous image" onClick={() => setGalleryIndex((index) => (index - 1 + galleryImages.length) % galleryImages.length)}><ChevronLeft /></Button>
+              <Button variant="outline" size="icon" className="gallery-arrow gallery-next" aria-label="Next image" onClick={() => setGalleryIndex((index) => (index + 1) % galleryImages.length)}><ChevronRight /></Button>
+            </>}
+          </div>
+          {galleryImages.length > 1 && <p className="gallery-count">{galleryIndex + 1} / {galleryImages.length}</p>}
         </DialogContent>}
       </Dialog>
     </div>
