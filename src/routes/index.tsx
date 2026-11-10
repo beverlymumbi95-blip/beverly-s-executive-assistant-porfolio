@@ -358,11 +358,10 @@ function Placeholder({ label, portrait = false }: { label: string; portrait?: bo
   );
 }
 
-function ImageSlot({ label }: { label: string }) {
+function ImageSlot({ label, src }: { label: string; src?: string }) {
   return (
-    <div className="project-slot" role="img" aria-label={`${label} — illustration coming soon`}>
-      <div className="placeholder-mark"><span /><span /></div>
-      <span className="slot-note">Illustration coming soon</span>
+    <div className="project-slot" role={src ? undefined : "img"} aria-label={src ? undefined : `${label} — illustration coming soon`}>
+      {src ? <img src={src} alt={label} loading="lazy" /> : <span className="slot-note">Illustration coming soon</span>}
     </div>
   );
 }
@@ -388,7 +387,7 @@ function EvidenceSlider({ evidence }: { evidence: { src: string; caption: string
       }}
     >
       <div className="evidence-frame">
-        <img src={current.src} alt={`${current.caption} — demonstration data`} />
+        <img src={current.src} alt={current.caption} />
         {evidence.length > 1 && (
           <>
             <button type="button" className="evidence-arrow evidence-prev" onClick={() => go(-1)} aria-label="Previous image"><ChevronLeft /></button>
@@ -403,7 +402,7 @@ function EvidenceSlider({ evidence }: { evidence: { src: string; caption: string
             <button key={item.caption} type="button" className={dot === index ? "is-active" : ""} onClick={() => setIndex(dot)} aria-label={`Show ${item.caption}`} aria-current={dot === index} />
           ))}
         </div>
-        <span className="evidence-caption">{current.caption} — demonstration data</span>
+        <span className="evidence-caption">{current.caption}</span>
       </figcaption>
     </figure>
   );
@@ -427,18 +426,19 @@ function WorkSubhead({ label, note }: { label: string; note: string }) {
   );
 }
 
-function ProjectCard({ project, total, onSelect }: { project: Project; total: number; onSelect: (project: Project) => void }) {
+function ProjectCard({ project, total, onSelect, onGallery }: { project: Project; total: number; onSelect: (project: Project) => void; onGallery: (project: Project) => void }) {
   return (
     <article className="project-card reveal">
-      <ImageSlot label={project.name} />
+      <ImageSlot label={project.name} src={project.image} />
       <div className="project-body">
-        <div className="project-meta"><span>{project.number} / {String(total).padStart(2, "0")}</span><span>{project.type}</span></div>
+        <div className="project-meta"><span>{project.number} / {String(total).padStart(2, "0")}</span>{project.clientWork && <span className="project-client-label">Client Work</span>}</div>
         <p className="project-category">{project.category}</p>
         <h3>{project.name}</h3>
         <h4>{project.subtitle}</h4>
         <p>{project.description}</p>
         <div className="skill-list">{project.tools.map((tool) => <span key={tool}>{tool}</span>)}</div>
-        <Button variant="outline" onClick={() => onSelect(project)}>View case study <ExternalLink /></Button>
+        {project.action === "case-study" && <Button variant="outline" onClick={() => onSelect(project)}>View case study <ExternalLink /></Button>}
+        {project.action === "gallery" && <Button variant="outline" onClick={() => onGallery(project)}>View gallery <ExternalLink /></Button>}
       </div>
     </article>
   );
@@ -449,6 +449,8 @@ function Portfolio() {
   const [scrolled, setScrolled] = useState(false);
   const [filter, setFilter] = useState("ALL");
   const [selected, setSelected] = useState<Project | null>(null);
+  const [galleryProject, setGalleryProject] = useState<Project | null>(null);
+  const [galleryIndex, setGalleryIndex] = useState(0);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 40);
@@ -457,10 +459,11 @@ function Portfolio() {
     const observer = new IntersectionObserver((entries) => entries.forEach((entry) => entry.isIntersecting && entry.target.classList.add("is-visible")), { threshold: 0.12 });
     document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
     return () => { window.removeEventListener("scroll", handleScroll); observer.disconnect(); };
-  }, []);
+  }, [filter]);
 
-  const byFilter = (group: Project[]) => (filter === "ALL" ? group : group.filter((project) => project.filter.includes(filter)));
-  const visibleDemo = byFilter(demoProjects);
+  const visibleProjects = filter === "ALL" ? projects : projects.filter((project) => project.filter === filter);
+  const galleryImages = galleryProject?.gallery ?? [];
+  const galleryImage = galleryImages[galleryIndex];
 
   const scrollTo = (id: string) => {
     setMenuOpen(false);
