@@ -358,7 +358,7 @@ function Placeholder({ label, portrait = false }: { label: string; portrait?: bo
   );
 }
 
-function ImageSlot({ label, src }: { label: string; src?: string }) {
+function ImageSlot({ label, src }: { label: string; src?: string | undefined }) {
   return (
     <div className="project-slot" role={src ? undefined : "img"} aria-label={src ? undefined : `${label} — illustration coming soon`}>
       {src ? <img src={src} alt={label} loading="lazy" /> : <span className="slot-note">Illustration coming soon</span>}
@@ -531,7 +531,7 @@ function Portfolio() {
             ["EXECUTIVE SUPPORT", "Executive Support"],
             ["AI WORKFLOWS", "AI Workflows"],
             ["MARKETING", "Marketing"],
-          ].map(([value, label]) => <Button key={value} variant={filter === value ? "default" : "ghost"} size="sm" onClick={() => setFilter(value)} aria-pressed={filter === value}>{label}</Button>)}</div>
+          ].map(([value, label]) => <Button key={value ?? "all"} variant={filter === value ? "default" : "ghost"} size="sm" onClick={() => value && setFilter(value)} aria-pressed={filter === value}>{label}</Button>)}</div>
           <div className="project-grid">{visibleProjects.flatMap((project) => project.number === "05"
             ? [
               <p className="ai-work-note" key="ai-note">AI drafts. I review, correct and decide.</p>,
