@@ -9,3 +9,4 @@
 - [ ] Add real CV file, email and LinkedIn when provided (contact stays placeholder until then).
 - [x] Verify desktop and 390px mobile layouts, filters, dialogs and sliders.
 - [ ] Build the 11-card My Work section from the new brief, using uploaded numbered images and the PearlSky social screenshot for its card/gallery.
+- [ ] Add the dedicated PearlSky Project 07 case-study page and connect its five verified evidence files.
