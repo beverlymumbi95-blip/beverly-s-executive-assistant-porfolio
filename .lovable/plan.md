@@ -6,13 +6,15 @@
 - Preserve the portfolio's current fonts, colors, shared layout, and all other projects and homepage sections.
 
 ## Portfolio card
-- Set the requested title, subtitle, AI Workflows category, simulation disclosure, tools, and supplied description.
+- Set the title to “AI-Assisted Executive Meeting Briefing,” subtitle to “Executive Intelligence & Decision Support,” category to AI Workflows, tools to Notion · ChatGPT · Canva, and disclosure to “Independent Portfolio Simulation.” Use the exact supplied description about decision-register consistency improving from 0/3 to 3/3 across two simulated tests.
 - Use the authentic Executive Overview image as a clear, framed card preview; retain its original file and make the complete image available on the case-study page.
 - Link the card's View Case Study action to the new page.
 
 ## Case-study page
-- Present the supplied executive-intelligence context, challenge, three connected Notion databases, documented AI workflow, two simulated test results, human verification practices, demonstrated skills, and required simulation disclosure.
-- Use the first three PNGs for the hub evidence, the fourth for the workflow, and the fifth for the final deliverable.
+- Present the supplied introduction, fictional executive challenge, three connected Notion databases, and first three screenshots with captions.
+- Explain the five-stage workflow and Test 01/Test 02 changes; show the supplied review comparison (accuracy, preserved proposals, owners/dates, source limitations) and the 0/3-to-3/3 simulated result with its non-benchmark/non-operational caveat.
+- Include the human quality-control practices and “AI drafts. I verify, correct and decide.” principle, the listed skills, and the exact simulation disclosure.
+- Use the fourth PNG for the workflow and the fifth PDF for the final deliverable.
 - Preserve image aspect ratios and resolution; provide captions and accessible expand-to-view controls. Embed a readable PDF preview with working View PDF and Download PDF actions.
 - Use the existing serif/sans-serif typography and semantic color tokens, with scoped page styles and responsive layouts. Add unique route-level title, description, Open Graph, and Twitter metadata.
 
