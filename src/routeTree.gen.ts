@@ -10,33 +10,44 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as WorkPearlskyMeetingBriefingRouteImport } from './routes/work.pearlsky-meeting-briefing'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WorkPearlskyMeetingBriefingRoute =
+  WorkPearlskyMeetingBriefingRouteImport.update({
+    id: '/work/pearlsky-meeting-briefing',
+    path: '/work/pearlsky-meeting-briefing',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/work/pearlsky-meeting-briefing': typeof WorkPearlskyMeetingBriefingRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/work/pearlsky-meeting-briefing': typeof WorkPearlskyMeetingBriefingRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/work/pearlsky-meeting-briefing': typeof WorkPearlskyMeetingBriefingRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/work/pearlsky-meeting-briefing'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/work/pearlsky-meeting-briefing'
+  id: '__root__' | '/' | '/work/pearlsky-meeting-briefing'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  WorkPearlskyMeetingBriefingRoute: typeof WorkPearlskyMeetingBriefingRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +59,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/work/pearlsky-meeting-briefing': {
+      id: '/work/pearlsky-meeting-briefing'
+      path: '/work/pearlsky-meeting-briefing'
+      fullPath: '/work/pearlsky-meeting-briefing'
+      preLoaderRoute: typeof WorkPearlskyMeetingBriefingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  WorkPearlskyMeetingBriefingRoute: WorkPearlskyMeetingBriefingRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

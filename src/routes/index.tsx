@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowDown,
@@ -41,7 +41,6 @@ import project03Image from "@/assets/project-03-executive-meeting-brief-pack.png
 import project04Image from "@/assets/project-04-executive-travel-logistics-planner.png.asset.json";
 import project05Image from "@/assets/project-05-meeting-to-minutes-action-tracker.png.asset.json";
 import project06Image from "@/assets/project-06-inbox-triage-reply-drafting.png.asset.json";
-import project07Image from "@/assets/project-07-ai-assisted-meeting-briefing.png.asset.json";
 import pearlskySocialImage from "@/assets/pearlsky-social-media.png.asset.json";
 
 const description =
@@ -149,6 +148,8 @@ type Project = {
   tools: string[];
   image?: string;
   clientWork?: boolean;
+  disclosure?: string;
+  caseStudyHref?: "/work/pearlsky-meeting-briefing";
   action?: "case-study" | "gallery";
   gallery?: { src: string; alt: string }[];
   evidence?: { src: string; caption: string }[];
@@ -248,13 +249,15 @@ const projects: Project[] = [
   },
   {
     number: "07",
-    name: "AI-Assisted Meeting Briefing",
+    name: "AI-Assisted Executive Meeting Briefing",
     category: "AI Workflows",
     filter: "AI WORKFLOWS",
-    subtitle: "AI-Assisted Workflow",
-    description: "A one-page brief built only from verified source notes, with gaps flagged instead of guessed.",
-    tools: ["ChatGPT", "Research", "Prompting"],
-    image: project07Image.url,
+    subtitle: "Executive Intelligence & Decision Support",
+    description: "Designed a connected executive meeting preparation system and tested AI-assisted briefing workflows, using human verification to improve decision-register consistency from 0/3 to 3/3 across two simulated tests.",
+    tools: ["Notion", "ChatGPT", "Canva"],
+    disclosure: "Independent Portfolio Simulation",
+    caseStudyHref: "/work/pearlsky-meeting-briefing",
+    image: "/pearlsky/project07/PearlSky_01_Executive_Overview.png",
   },
   {
     number: "08",
@@ -358,9 +361,9 @@ function Placeholder({ label, portrait = false }: { label: string; portrait?: bo
   );
 }
 
-function ImageSlot({ label, src }: { label: string; src?: string | undefined }) {
+function ImageSlot({ label, src, className }: { label: string; src?: string | undefined; className?: string }) {
   return (
-    <div className="project-slot" role={src ? undefined : "img"} aria-label={src ? undefined : `${label} — illustration coming soon`}>
+    <div className={`project-slot ${className ?? ""}`} role={src ? undefined : "img"} aria-label={src ? undefined : `${label} — illustration coming soon`}>
       {src ? <img src={src} alt={label} loading="lazy" /> : <span className="slot-note">Illustration coming soon</span>}
     </div>
   );
@@ -420,15 +423,15 @@ function SectionIntro({ number, label, title, copy }: { number: string; label: s
 function ProjectCard({ project, total, onSelect, onGallery }: { project: Project; total: number; onSelect: (project: Project) => void; onGallery: (project: Project) => void }) {
   return (
     <article className="project-card reveal">
-      <ImageSlot label={project.name} src={project.image} />
+      <ImageSlot label={project.name} src={project.image} className={project.caseStudyHref ? "project-slot--briefing" : undefined} />
       <div className="project-body">
-        <div className="project-meta"><span>{project.number} / {String(total).padStart(2, "0")}</span>{project.clientWork && <span className="project-client-label">Client Work</span>}</div>
+        <div className="project-meta"><span>{project.number} / {String(total).padStart(2, "0")}</span>{project.disclosure ? <span className="project-disclosure">{project.disclosure}</span> : project.clientWork && <span className="project-client-label">Client Work</span>}</div>
         <p className="project-category">{project.category}</p>
         <h3>{project.name}</h3>
         <h4>{project.subtitle}</h4>
         <p>{project.description}</p>
         <div className="skill-list">{project.tools.map((tool) => <span key={tool}>{tool}</span>)}</div>
-        {project.action === "case-study" && <Button variant="outline" onClick={() => onSelect(project)}>View case study <ExternalLink /></Button>}
+        {project.caseStudyHref ? <Button asChild variant="outline"><Link to={project.caseStudyHref}>View case study <ExternalLink /></Link></Button> : project.action === "case-study" && <Button variant="outline" onClick={() => onSelect(project)}>View case study <ExternalLink /></Button>}
         {project.action === "gallery" && <Button variant="outline" onClick={() => onGallery(project)}>View gallery <ExternalLink /></Button>}
       </div>
     </article>
